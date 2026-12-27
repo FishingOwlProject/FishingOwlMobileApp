@@ -6,6 +6,7 @@ import type {
   FishingMethodsRequestParams,
   FishingRigApiResponse,
   FishingTechniqueApiResponse,
+  FishingTechniqueWithRigs,
 } from "@/app/types/fishingMethods";
 
 import type { LanguageCode } from "@/app/constants/language";
@@ -96,19 +97,20 @@ export const getFishingMethodDetails = async (
     };
   }
 
-  const techniquesWithRigs = await Promise.all(
-    techniques.map(async (technique) => {
-      const rigs = await fetchList<FishingRigApiResponse>(
-        `api/v1/fishingRigs?publication_status=${publicationStatus}&fishing_technique_id=${technique.id}`,
-        language
-      );
+  const techniquesWithRigs: FishingTechniqueWithRigs[] =
+    await Promise.all(
+      techniques.map(async (technique) => {
+        const rigs = await fetchList<FishingRigApiResponse>(
+          `api/v1/fishingRigs?publication_status=${publicationStatus}&fishing_technique_id=${technique.id}`,
+          language
+        );
 
-      return {
-        ...technique,
-        rigs,
-      };
-    })
-  );
+        return {
+          ...technique,
+          rigs,
+        };
+      })
+    );
 
   return {
     ...method,
