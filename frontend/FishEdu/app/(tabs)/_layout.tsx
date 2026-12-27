@@ -97,6 +97,16 @@ export default function TabsLayout() {
       />
 
       <Tabs.Screen
+      name="articles/index"
+      options={{
+        title: getTranslation('tabs.articles', languageCode),
+        tabBarIcon: ({ color, size }) => (
+          <Ionicons name="newspaper-outline" size={size} color={color} />
+        ),
+        }}
+      />
+
+      <Tabs.Screen
         name="beginnerEssentials/index"
         options={{
           href: null,
@@ -191,6 +201,16 @@ export default function TabsLayout() {
           headerShown: false,
         }}
       />
+
+      <Tabs.Screen
+        name="articles/[id]"
+        options={{
+          href: null,
+          headerShown: false,
+        }}
+      />
     </Tabs>
+
+
   );
 }

@@ -13,7 +13,8 @@ export const translations = {
     'tabs.settings': 'Ustawienia',
     'tabs.fishSearch': 'Atlas ryb',
     'tabs.records': 'Rekordy',
-    'tabs.journal': 'Moje Wyprawy',
+    'tabs.journal': 'Dziennik',
+    'tabs.articles': 'Artykuły',
     
     
     'home.welcome': 'Witaj, użytkowniku!',
@@ -247,7 +248,9 @@ export const translations = {
     'tabs.settings': 'Settings',
     'tabs.fishSearch': 'Fish Guide',
     'tabs.records': 'Records',
-    'tabs.journal': 'Fishing Trips',
+    'tabs.journal': 'Journal',
+    'tabs.articles': 'Articles',
+
         
     'home.welcome': 'Welcome, user!',
     'home.button.begginerGuide': 'Beginner\'s Essentials',
