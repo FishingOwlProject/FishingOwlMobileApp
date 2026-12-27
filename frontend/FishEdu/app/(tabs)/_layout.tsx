@@ -31,18 +31,8 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="fish/search"
         options={{
+          href: null,
           headerShown: false,
-          title: getTranslation(
-            "tabs.fishSearch",
-            languageCode
-          ),
-          tabBarIcon: ({ size, color }) => (
-            <Ionicons
-              name="fish"
-              size={size}
-              color={color}
-            />
-          ),
         }}
       />
 
@@ -50,10 +40,7 @@ export default function TabsLayout() {
         name="journal"
         options={{
           headerShown: false,
-          title: getTranslation(
-            "tabs.journal",
-            languageCode
-          ),
+          title: getTranslation("tabs.journal", languageCode),
           tabBarIcon: ({ size, color }) => (
             <Ionicons
               name="document-text-outline"
@@ -65,32 +52,10 @@ export default function TabsLayout() {
       />
 
       <Tabs.Screen
-        name="index"
-        options={{
-          headerShown: false,
-          title: getTranslation(
-            "tabs.home",
-            languageCode
-          ),
-          tabBarIcon: ({ size, color }) => (
-            <Ionicons
-              name="home"
-              size={size}
-              color={color}
-            />
-          ),
-        }}
-      />
-
-
-      <Tabs.Screen
         name="education"
         options={{
           headerShown: false,
-          title: getTranslation(
-            "tabs.education",
-            languageCode
-          ),
+          title: getTranslation("tabs.education", languageCode),
           tabBarIcon: ({ size, color }) => (
             <Ionicons
               name="library"
@@ -101,15 +66,36 @@ export default function TabsLayout() {
         }}
       />
 
+      <Tabs.Screen
+        name="index"
+        options={{
+          headerShown: false,
+          title: getTranslation("tabs.home", languageCode),
+          tabBarIcon: ({ size, color }) => (
+            <Ionicons
+              name="home"
+              size={size}
+              color={color}
+            />
+          ),
+        }}
+      />
+
+      <Tabs.Screen
+      name="articles/index"
+      options={{
+        title: getTranslation('tabs.articles', languageCode),
+        tabBarIcon: ({ color, size }) => (
+          <Ionicons name="newspaper-outline" size={size} color={color} />
+        ),
+        }}
+      />
 
       <Tabs.Screen
         name="settings"
         options={{
           headerShown: false,
-          title: getTranslation(
-            "tabs.settings",
-            languageCode
-          ),
+          title: getTranslation("tabs.settings", languageCode),
           tabBarIcon: ({ size, color }) => (
             <Ionicons
               name="settings"
@@ -119,6 +105,8 @@ export default function TabsLayout() {
           ),
         }}
       />
+
+
 
       <Tabs.Screen
         name="beginnerEssentials/index"
@@ -143,7 +131,6 @@ export default function TabsLayout() {
           headerShown: false,
         }}
       />
-    
 
       <Tabs.Screen
         name="favorite/favorites"
@@ -201,14 +188,13 @@ export default function TabsLayout() {
         }}
       />
 
-       <Tabs.Screen
+      <Tabs.Screen
         name="fish/[id]"
         options={{
           href: null,
           headerShown: false,
         }}
       />
-
 
       <Tabs.Screen
         name="fishingMethods"
@@ -217,7 +203,16 @@ export default function TabsLayout() {
           headerShown: false,
         }}
       />
+
+      <Tabs.Screen
+        name="articles/[id]"
+        options={{
+          href: null,
+          headerShown: false,
+        }}
+      />
     </Tabs>
+
 
   );
 }

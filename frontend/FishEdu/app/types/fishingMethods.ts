@@ -1,85 +1,51 @@
 import type { LanguageCode } from "@/app/constants/language";
 
-export type FishingMethodId = number;
-export type FishingTechniqueId = number;
-export type FishingRigId = number;
-
-export type FishingMethodApiResponse = {
-  id: FishingMethodId;
-  title: string;
-  content: string;
-  language: LanguageCode;
-  isPublished: boolean;
-};
-
-export type FishingTechniqueApiResponse = {
-  id: FishingTechniqueId;
-  title: string;
-  content: string;
-  language: LanguageCode;
-  isPublished: boolean;
-  fishingMethodId: FishingMethodId;
-};
-
-export type FishingRigApiResponse = {
-  id: FishingRigId;
-  title: string;
-  content: string;
-  language: LanguageCode;
-  isPublished: boolean;
-  fishingMethodIds: FishingMethodId[];
-  fishingTechniqueIds: FishingTechniqueId[];
-};
-
-export type FishingTechniqueWithRigs =
-  FishingTechniqueApiResponse & {
-    rigs: FishingRigApiResponse[];
-  };
-
-export type FishingMethodDetailsData =
-  FishingMethodApiResponse & {
-    techniques: FishingTechniqueWithRigs[];
-    rigs: FishingRigApiResponse[];
-  };
-
-export type FishingMethodSummary = FishingMethodApiResponse;
-
-export type FishingMethodsListResponse =
-  FishingMethodSummary[];
-
-export type FishingMethodsRequestParams = {
-  language: LanguageCode;
-  publicationStatus: "published";
-};
-
-
-export type FishingSubmethodId = number;
-export type FishingSetupId = number;
-
-export type FishingMethodDetails = FishingMethodSummary & {
-  submethods: FishingSubmethod[];
-  setups: FishingSetupItem[];
-};
-
-export type FishingSubmethod = {
+export interface FishingMethodApiResponse {
   id: number;
   title: string;
   content: string;
   language: string;
   isPublished: boolean;
-  fishingMethodId: number;
-};
+}
 
+export interface FishingMethodSummary {
+  id: number;
+  name: string;
+  description: string;
+  image_url: string | null;
+  sort_order: number;
+}
 
-export type FishingSetupItem = {
+export type FishingMethodsListResponse = FishingMethodSummary[];
+
+export interface FishingMethodsRequestParams {
+  language: LanguageCode;
+  publicationStatus: string;
+}
+
+export interface FishingMethodDetailsData
+  extends FishingMethodApiResponse {
+  techniques: FishingTechniqueWithRigs[];
+  rigs: FishingRigApiResponse[];
+}
+
+export interface FishingTechniqueApiResponse {
   id: number;
   title: string;
   content: string;
   language: string;
   isPublished: boolean;
-  fishingMethodIds: FishingMethodId[];
-  fishingTechniqueIds: FishingTechniqueId[];
-};
+}
 
-export type FishingMethodDetailsResponse =
-  FishingMethodDetails;
+export interface FishingTechniqueWithRigs
+  extends FishingTechniqueApiResponse {
+  rigs: FishingRigApiResponse[];
+}
+
+export interface FishingRigApiResponse {
+  id: number;
+  title: string;
+  content: string;
+  language: string;
+  isPublished: boolean;
+}
