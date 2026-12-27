@@ -4,7 +4,7 @@ import { useLanguage } from "@/app/hooks/useLanguage/useLanguage";
 import { useTheme } from "@/app/hooks/useTheme/useTheme";
 import { getTranslation } from "@/app/utils/translation/getTranslation";
 import { router } from "expo-router";
-import { ActivityIndicator, FlatList, StyleSheet, Text } from "react-native";
+import { ActivityIndicator, FlatList, StyleSheet, Text, View } from "react-native";
 import EducationMaterialCard from "./EducationMaterialCard";
 
 const materialTypeTranslationKeys: Record<EducationMaterialType, Parameters<typeof getTranslation>[0]> = {

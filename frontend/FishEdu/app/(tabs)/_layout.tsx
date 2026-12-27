@@ -52,6 +52,21 @@ export default function TabsLayout() {
       />
 
       <Tabs.Screen
+        name="education"
+        options={{
+          headerShown: false,
+          title: getTranslation("tabs.education", languageCode),
+          tabBarIcon: ({ size, color }) => (
+            <Ionicons
+              name="library"
+              size={size}
+              color={color}
+            />
+          ),
+        }}
+      />
+
+      <Tabs.Screen
         name="index"
         options={{
           headerShown: false,
@@ -67,17 +82,12 @@ export default function TabsLayout() {
       />
 
       <Tabs.Screen
-        name="education"
-        options={{
-          headerShown: false,
-          title: getTranslation("tabs.education", languageCode),
-          tabBarIcon: ({ size, color }) => (
-            <Ionicons
-              name="library"
-              size={size}
-              color={color}
-            />
-          ),
+      name="articles/index"
+      options={{
+        title: getTranslation('tabs.articles', languageCode),
+        tabBarIcon: ({ color, size }) => (
+          <Ionicons name="newspaper-outline" size={size} color={color} />
+        ),
         }}
       />
 
@@ -96,15 +106,7 @@ export default function TabsLayout() {
         }}
       />
 
-      <Tabs.Screen
-      name="articles/index"
-      options={{
-        title: getTranslation('tabs.articles', languageCode),
-        tabBarIcon: ({ color, size }) => (
-          <Ionicons name="newspaper-outline" size={size} color={color} />
-        ),
-        }}
-      />
+
 
       <Tabs.Screen
         name="beginnerEssentials/index"
