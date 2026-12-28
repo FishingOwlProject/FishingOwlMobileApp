@@ -40,8 +40,15 @@ export default function HomeActions() {
       />
 
       <HomeActionCard
-        icon="star"
+        icon="time"
         label={getTranslation("home.button.saved", language)}
+      />
+
+      <HomeActionCard
+        icon="clipboard"
+        label={getTranslation("home.button.packing", language)}
+        onPress={() => router.push("/packing/index")}
+        
       />
     </View>
   );

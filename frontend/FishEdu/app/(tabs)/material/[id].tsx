@@ -19,7 +19,10 @@ import { ScrollView, StyleSheet, Text, View } from "react-native";
 export default function EducationMaterialDetails() {
   const { colors } = useTheme();
   const { language } = useLanguage();
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, fromFavorites } = useLocalSearchParams<{
+    id: string;
+    fromFavorites?: string;
+  }>();
 
   const { material, loading } = useFetchEducationMaterial(id, language);
 
@@ -56,9 +59,13 @@ export default function EducationMaterialDetails() {
           <View style={styles.page}>
             <BackButton
               label={getTranslation("education.detail.back", language)}
-              onPress={() =>
-                router.replace("/(tabs)/education" as Parameters<typeof router.replace>[0])
-              }
+              onPress={() => {
+                if (fromFavorites === "true") {
+                  router.replace("/(tabs)/favorite/favorites");
+                } else {
+                  router.replace("/(tabs)/education" as Parameters<typeof router.replace>[0]);
+                }
+            }}
             />
 
             {material.type === "video" ? (
