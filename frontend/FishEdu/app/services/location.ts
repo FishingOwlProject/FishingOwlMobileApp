@@ -1,41 +1,63 @@
-import RNLocation from "react-native-location";
+import * as Location from "expo-location";
 
-export type Coords = { latitude: number; longitude: number };
+export type Coords = {
+  latitude: number;
+  longitude: number;
+  accuracy: number | null;
+  timestamp: number;
+};
 
-const PERMISSION = {
-  ios: "whenInUse",
-  android: { detail: "fine" },
-} as const;
+export const hasLocationPermission = async () => {
+  const permission =
+    await Location.getForegroundPermissionsAsync();
 
-RNLocation.configure({
-  distanceFilter: 0,
-  desiredAccuracy: {
-    ios: "best",
-    android: "highAccuracy",
-  },
-  androidProvider: "auto",
-  interval: 5000,
-  fastestInterval: 2000,
-  maxWaitTime: 5000,
-  activityType: "other",
-  allowsBackgroundLocationUpdates: false,
-  pausesLocationUpdatesAutomatically: true,
-  showsBackgroundLocationIndicator: false,
+  return permission.granted;
+};
+
+export const getLocationPermission = async () => {
+  return Location.getForegroundPermissionsAsync();
+};
+
+export const requestLocationPermission = async () => {
+  return Location.requestForegroundPermissionsAsync();
+};
+
+const mapLocation = (
+  location: Location.LocationObject
+): Coords => ({
+  latitude: location.coords.latitude,
+  longitude: location.coords.longitude,
+  accuracy: location.coords.accuracy,
+  timestamp: location.timestamp,
 });
 
-export const hasLocationPermission = () =>
-  RNLocation.checkPermission(PERMISSION);
-
-export const requestLocationPermission = () =>
-  RNLocation.requestPermission(PERMISSION);
-
-export const watchLocation = (onChange: (coords: Coords) => void) =>
-  RNLocation.subscribeToLocationUpdates((locations) => {
-    const latest = locations[locations.length - 1];
-    if (!latest) return;
-
-    onChange({
-      latitude: latest.latitude,
-      longitude: latest.longitude,
-    });
+export const getCurrentLocation = async (): Promise<Coords> => {
+  const location = await Location.getCurrentPositionAsync({
+    accuracy: Location.Accuracy.High,
   });
+
+  const coords = mapLocation(location);
+
+  console.log("CURRENT GPS LOCATION:", coords);
+
+  return coords;
+};
+
+export const watchLocation = (
+  onChange: (coords: Coords) => void
+) => {
+  return Location.watchPositionAsync(
+    {
+      accuracy: Location.Accuracy.High,
+      timeInterval: 5000,
+      distanceInterval: 5,
+    },
+    (location) => {
+      const coords = mapLocation(location);
+
+      console.log("GPS UPDATE:", coords);
+
+      onChange(coords);
+    }
+  );
+};

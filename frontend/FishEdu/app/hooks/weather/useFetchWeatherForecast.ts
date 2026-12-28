@@ -14,6 +14,8 @@ export const useFetchWeatherForecast = ({
 }: UseFetchWeatherForecastArguments) => {
   const { language } = useLanguage();
 
+  let apiLanguage = language === 'en' ? null : language
+
   const endpoint =
     `weather/forecast?latitude=${latitude}&longitude=${longitude}`;
 
@@ -29,6 +31,7 @@ export const useFetchWeatherForecast = ({
     endpoint,
     localStorageId,
     language,
+    apiLanguage
   });
 
   return {

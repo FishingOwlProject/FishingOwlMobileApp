@@ -1,27 +1,43 @@
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
-import { Image, Pressable, StyleSheet, Text, View } from "react-native";
+import {
+  Image,
+  Linking,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
 
 import { AppColors } from "@/app/constants/theme";
 import { useTheme } from "@/app/hooks/useTheme/useTheme";
 import { useTranslation } from "@/app/hooks/useTranslation/useTranslation";
 import { useFetchTodayWeather } from "@/app/hooks/weather/useFetchTodayWeather";
 import { useFetchWeatherForecast } from "@/app/hooks/weather/useFetchWeatherForecast";
+import { useUserLocation } from "@/app/hooks/useUserLocation/useUserLocation";
+import { useState } from "react";
+
 
 type WeatherCardMainProps = {
   latitude: number;
   longitude: number;
-}
+};
 
 export default function WeatherCardMain({
   latitude,
   longitude,
 }: WeatherCardMainProps) {
-  const { t } = useTranslation()
-  
+  const { t } = useTranslation();
   const { colors } = useTheme();
   const styles = createStyles(colors);
   const router = useRouter();
+
+  const {
+    status,
+    canAskAgain,
+    requestPermission,
+  } = useUserLocation();
+
   const {
     data: currentWeather,
     loading: currentLoading,
@@ -32,19 +48,97 @@ export default function WeatherCardMain({
     data: forecast,
     loading: forecastLoading,
   } = useFetchWeatherForecast({ latitude, longitude });
-  
+
+  const [permissionLoading, setPermissionLoading] =
+    useState(false);
+
+  const handleLocationPermission = async () => {
+    if (status === "denied" && !canAskAgain) {
+      await Linking.openSettings();
+      return;
+    }
+
+    await requestPermission();
+  };
+
+  // Permission is still being checked.
+  if (status === "checking") {
+    return (
+      <View style={styles.card}>
+        <Text style={styles.muted}>
+          Checking location permission...
+        </Text>
+      </View>
+    );
+  }
+
+  // Permission is not granted.
+  if (status !== "granted") {
+    return (
+      <View style={styles.card}>
+        <View style={styles.header}>
+          <Ionicons
+            name="location-outline"
+            size={28}
+            color={colors.primary}
+          />
+
+          <Text style={styles.title}>
+            {t("weather.title")}
+          </Text>
+        </View>
+
+        <Text style={styles.muted}>
+          {status === "denied"
+            ? "Location permission is disabled. Enable it in your device settings to see local weather."
+            : "Allow location access to get weather information for your current location."}
+        </Text>
+
+        <Pressable
+          style={styles.permissionButton}
+          onPress={handleLocationPermission}
+          disabled={permissionLoading}
+        >
+          <Ionicons
+            name={
+              status === "denied"
+                ? "settings-outline"
+                : "location"
+            }
+            size={18}
+            color="#FFFFFF"
+          />
+
+          <Text style={styles.permissionButtonText}>
+            {permissionLoading
+              ? "Please wait..."
+              : status === "denied"
+                ? "Open settings"
+                : "Allow location"}
+          </Text>
+        </Pressable>
+      </View>
+    );
+  }
+
   const todayForecast = forecast?.forecastday[0]?.hour ?? [];
 
   const rainChance = todayForecast.length
-    ? Math.max(...todayForecast.map((hour) => hour.chanceOfRain ?? 0))
+    ? Math.max(
+        ...todayForecast.map(
+          (hour) => hour.chanceOfRain ?? 0
+        )
+      )
     : null;
 
   if (currentLoading || forecastLoading) {
     return (
       <View style={styles.card}>
-        <Text style={styles.muted}>{t("weather.loading")}</Text>
+        <Text style={styles.muted}>
+          {t("weather.loading")}
+        </Text>
       </View>
-    )
+    );
   }
 
   if (currentError || !currentWeather) {
@@ -54,13 +148,24 @@ export default function WeatherCardMain({
         onPress={() => router.push("/(tabs)/weather")}
       >
         <View style={styles.header}>
-          <Ionicons name="cloud-outline" size={24} color={colors.primary} />
-          <Text style={styles.title}>{t("weather.title")}</Text>
+          <Ionicons
+            name="cloud-outline"
+            size={24}
+            color={colors.primary}
+          />
+
+          <Text style={styles.title}>
+            {t("weather.title")}
+          </Text>
         </View>
+
         <Text style={styles.muted}>
           {t("weather.unavailableMessage")}
         </Text>
-        <Text style={styles.link}>{t("weather.tapForForecast")} →</Text>
+
+        <Text style={styles.link}>
+          {t("weather.tapForForecast")} →
+        </Text>
       </Pressable>
     );
   }
@@ -74,9 +179,13 @@ export default function WeatherCardMain({
     >
       <View style={styles.header}>
         <View>
-          <Text style={styles.title}>{t("weather.today")}</Text>
+          <Text style={styles.title}>
+            {t("weather.today")}
+          </Text>
+
           <Text style={styles.muted}>
-            {condition?.text ?? t("weather.currentConditions")}
+            {condition?.text ??
+              t("weather.currentConditions")}
           </Text>
         </View>
 
@@ -101,8 +210,10 @@ export default function WeatherCardMain({
 
         <View>
           <Text style={styles.temperatureUnit}>C</Text>
+
           <Text style={styles.muted}>
-            {t("weather.feelsLike")} {currentWeather.feelslikeC ?? "--"}°
+            {t("weather.feelsLike")}{" "}
+            {currentWeather.feelslikeC ?? "--"}°
           </Text>
         </View>
       </View>
@@ -125,14 +236,25 @@ export default function WeatherCardMain({
         <Metric
           icon="rainy-outline"
           label={t("weather.rainChance")}
-          value={rainChance === null ? "--" : `${rainChance}%`}
+          value={
+            rainChance === null
+              ? "--"
+              : `${rainChance}%`
+          }
           colors={colors}
         />
       </View>
 
       <View style={styles.footer}>
-        <Text style={styles.link}>{t("weather.viewForecast")}</Text>
-        <Ionicons name="chevron-forward" size={18} color={colors.primary} />
+        <Text style={styles.link}>
+          {t("weather.viewForecast")}
+        </Text>
+
+        <Ionicons
+          name="chevron-forward"
+          size={18}
+          color={colors.primary}
+        />
       </View>
     </Pressable>
   );
@@ -151,11 +273,27 @@ function Metric({
 }) {
   return (
     <View style={{ flex: 1, gap: 5 }}>
-      <Ionicons name={icon} size={19} color={colors.secondary} />
-      <Text style={{ color: colors.text.main, fontWeight: "600" }}>
+      <Ionicons
+        name={icon}
+        size={19}
+        color={colors.secondary}
+      />
+
+      <Text
+        style={{
+          color: colors.text.main,
+          fontWeight: "600",
+        }}
+      >
         {value}
       </Text>
-      <Text style={{ color: colors.text.muted, fontSize: 11 }}>
+
+      <Text
+        style={{
+          color: colors.text.muted,
+          fontSize: 11,
+        }}
+      >
         {label}
       </Text>
     </View>
@@ -224,5 +362,20 @@ const createStyles = (colors: AppColors) =>
       color: colors.primary,
       fontWeight: "600",
       fontSize: 13,
+    },
+    permissionButton: {
+      backgroundColor: colors.primary,
+      borderRadius: 10,
+      minHeight: 46,
+      flexDirection: "row",
+      justifyContent: "center",
+      alignItems: "center",
+      gap: 9,
+      paddingHorizontal: 14,
+    },
+    permissionButtonText: {
+      color: "#FFFFFF",
+      fontSize: 14,
+      fontWeight: "600",
     },
   });

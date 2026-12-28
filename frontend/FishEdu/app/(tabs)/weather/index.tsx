@@ -33,7 +33,6 @@ export default function WeatherScreen() {
 }
 
 function WeatherContent({ latitude, longitude }: Coords) {
-  console.error(latitude, longitude)
   const { t } = useTranslation()
   const { colors } = useTheme();
   const styles = createStyles(colors);
@@ -137,7 +136,7 @@ function WeatherContent({ latitude, longitude }: Coords) {
             />
   
             <Text style={styles.sectionTitle}>{t("weather.forecastTitle")}</Text>
-            <Text style={styles.muted}>
+            <Text style={[styles.muted, styles.bottom]}>
               {t("weather.hourlySubtitle")}
             </Text>
           </View>
@@ -201,4 +200,8 @@ const createStyles = (colors: AppColors) =>
       color: colors.text.onPrimary,
       fontWeight: "600",
     },
+
+    bottom: {
+      paddingBottom: 12
+    }
   });

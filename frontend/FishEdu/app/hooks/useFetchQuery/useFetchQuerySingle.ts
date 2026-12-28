@@ -20,6 +20,7 @@ export function useFetchQuerySingle<T>({
   endpoint,
   localStorageId,
   language,
+  apiLanguage,
 }: FetchQueryArguments): UseFetchQueryReturnSingle<T> {
   const [data, setData] = useState<T | null>(null);
   const [loading, setLoading] = useState(true);
@@ -72,7 +73,7 @@ export function useFetchQuerySingle<T>({
           }
 
           const url = `${getBaseApiUrl()}/${endpoint}`;
-          const apiData = await fetchDataSingle<T>(url, language);
+          const apiData = await fetchDataSingle<T>(url, apiLanguage);
 
           if (!isActive) return;
 

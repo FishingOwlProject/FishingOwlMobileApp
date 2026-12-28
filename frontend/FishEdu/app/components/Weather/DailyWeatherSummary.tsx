@@ -76,7 +76,7 @@ export default function DailyWeatherSummary({
         <View style={{ alignItems: "center" }}>
           <Ionicons name="thermometer-outline" size={22} color={colors.secondary} />
           <Text style={{ color: colors.text.main, fontWeight: "700", fontSize: 19 }}>
-            {maxTemp !== null ? `${Math.round(maxTemp)}°` : "--"}
+            {maxTemp !== null ? `${Math.round(maxTemp)}°C` : "--"}
           </Text>
           <Text style={{ color: colors.text.muted, fontSize: 11 }}>{t("weather.highest")}</Text>
         </View>
@@ -84,7 +84,7 @@ export default function DailyWeatherSummary({
         <View style={{ alignItems: "center" }}>
           <Ionicons name="thermometer-outline" size={22} color={colors.primary} />
           <Text style={{ color: colors.text.main, fontWeight: "700", fontSize: 19 }}>
-            {minTemp !== null ? `${Math.round(minTemp)}°` : "--"}
+            {minTemp !== null ? `${Math.round(minTemp)}°C` : "--"}
           </Text>
           <Text style={{ color: colors.text.muted, fontSize: 11 }}>{t("weather.lowest")}</Text>
         </View>
@@ -115,13 +115,21 @@ export default function DailyWeatherSummary({
           justifyContent: "space-between",
         }}
       >
-        <Text style={{ color: colors.text.muted, fontSize: 12 }}>
-          {t("weather.expectedRain")}: {totalRain.toFixed(1)} mm
-        </Text>
+        <View
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '3'
+          }}
+        >
+          <Text style={{ color: colors.text.muted, fontSize: 12 }}>
+            {t("weather.expectedRain")}: {totalRain.toFixed(1)} mm
+          </Text>
 
-        <Text style={{ color: colors.text.muted, fontSize: 12 }}>
-          {t("weather.expectedSnow")}: {totalSnow.toFixed(1)} cm
-        </Text>
+          <Text style={{ color: colors.text.muted, fontSize: 12 }}>
+            {t("weather.expectedSnow")}: {totalSnow.toFixed(1)} cm
+          </Text>
+        </View>
       </View>
     </View>
   );
