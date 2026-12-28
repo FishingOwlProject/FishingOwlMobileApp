@@ -195,7 +195,7 @@ const createStyles = (colors: AppColors) =>
 
     backButton: {
       position: "absolute",
-      top: 48,
+      top: 70,
       left: 16,
       zIndex: 2,
     },

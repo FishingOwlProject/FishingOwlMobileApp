@@ -442,7 +442,6 @@ const createStyles = (colors: AppColors) =>
       gap: 4,
       paddingVertical: 4,
       paddingHorizontal: 0,
-      marginBottom: 12,
     },
 
     backText: {
@@ -453,7 +452,7 @@ const createStyles = (colors: AppColors) =>
 
     titleRow: {
       flexDirection: "row",
-      justifyContent: "flex-start",
+      justifyContent: "center",
       alignItems: "center",
       gap: 10,
       marginBottom: 24,

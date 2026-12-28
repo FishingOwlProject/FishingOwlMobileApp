@@ -326,10 +326,12 @@ const createStyles = (colors: AppColors) =>
       color: colors.text.main,
       fontSize: 25,
       fontWeight: "700",
+      textAlign: "center",
+      paddingBottom: 4,
     },
 
     backButtonContainer: {
-      marginBottom: 5,
+      marginTop: -8,
     },
 
     filterList: {

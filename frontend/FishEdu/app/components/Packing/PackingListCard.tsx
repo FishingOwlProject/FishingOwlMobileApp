@@ -143,6 +143,8 @@ const createStyles = (colors: AppColors) =>
     },
     deleteButton: {
       padding: 7,
+      marginRight: -7,
+      marginLeft: 6,
     },
     progressSection: {
       marginTop: 20,
