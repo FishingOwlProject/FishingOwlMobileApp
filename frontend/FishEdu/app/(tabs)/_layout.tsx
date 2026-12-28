@@ -12,6 +12,7 @@ export default function TabsLayout() {
 
   return (
     <Tabs
+      initialRouteName="index"
       screenOptions={{
         sceneStyle: {
           backgroundColor: colors.background.app,
@@ -206,6 +207,22 @@ export default function TabsLayout() {
 
       <Tabs.Screen
         name="articles/[id]"
+        options={{
+          href: null,
+          headerShown: false,
+        }}
+      />
+
+      <Tabs.Screen
+        name="packing/[id]"
+        options={{
+          href: null,
+          headerShown: false,
+        }}
+      />
+
+      <Tabs.Screen
+        name="packing/index"
         options={{
           href: null,
           headerShown: false,

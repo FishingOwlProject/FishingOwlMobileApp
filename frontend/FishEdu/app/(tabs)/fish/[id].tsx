@@ -25,6 +25,7 @@ import {
 type FishParams = {
   id: string;
   fish?: string;
+  fromFavorites?: string;
 };
 
 type DetailSectionProps = {
@@ -106,6 +107,15 @@ function DetailSection({
 
 export default function FishDetails() {
   const params = useLocalSearchParams<FishParams>();
+  const fromFavorites = params.fromFavorites === "true";
+
+  const handleBack = () => {
+    if (fromFavorites) {
+      router.replace("/(tabs)/favorite/favorites");
+    } else {
+      router.back();
+    }
+  };
 
   const { languageCode } = useLanguage();
   const { colors } = useTheme();
@@ -175,10 +185,10 @@ export default function FishDetails() {
         <Stack.Screen options={{ headerShown: false }} />
 
 
-        <Pressable
-          onPress={() => router.back()}
-          style={styles.backButton}
-        >
+          <Pressable
+            onPress={handleBack}
+            style={styles.backButton}
+          >
           <Ionicons
             name="chevron-back"
             size={20}

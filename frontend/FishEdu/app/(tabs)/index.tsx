@@ -28,12 +28,9 @@ export default function Index() {
       >
         <View style={styles.header}>
           <Text style={styles.heading}>
-            {getTranslation("home.welcome", language)} 
+            {getTranslation("home.welcome", language)}
           </Text>
-
         </View>
-
- 
 
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>
@@ -42,51 +39,35 @@ export default function Index() {
 
           <View style={styles.tilesContainer}>
             <ButtonRow>
-
               <Tile
                 icon="fish"
                 color={colors.primary}
-                title= {getTranslation("tabs.fishSearch", language)}
+                title={getTranslation("tabs.fishSearch", language)}
                 onPress={() => router.push("/(tabs)/fish/search")}
               />
-              
+
               <Tile
                 icon="receipt"
                 color={colors.primary}
-                title={getTranslation(
-                  "home.button.recipes",
-                  language
-                )}
+                title={getTranslation("home.button.recipes", language)}
                 onPress={() => router.push("/recipe/search")}
               />
-
-
             </ButtonRow>
 
             <ButtonRow>
               <Tile
                 icon="book"
                 color={colors.primary}
-                title={getTranslation(
-                  "fishingMethods.title",
-                  language
-                )}
-                onPress={() =>
-                  router.push("/(tabs)/fishingMethods")
-                }
+                title={getTranslation("fishingMethods.title", language)}
+                onPress={() => router.push("/(tabs)/fishingMethods")}
               />
 
               <Tile
                 icon="leaf"
                 color={colors.secondary}
-                title={getTranslation(
-                  "home.button.ecoTips",
-                  language
-                )}
+                title={getTranslation("home.button.ecoTips", language)}
                 onPress={() => router.push("/ecoTips")}
               />
-
-
             </ButtonRow>
           </View>
         </View>
@@ -96,27 +77,46 @@ export default function Index() {
             {getTranslation("home.shortcuts", language)}
           </Text>
 
-          <Pressable
-            style={[styles.smallButton, { flex: 0, width: "48%" }]}
-            onPress={() =>
-              router.push("/(tabs)/favorite/favorites")
-            }
-          >
-            <View style={styles.iconContainer}>
-              <Ionicons
-                name="star"
-                size={28}
-                color={colors.favorite}
-              />
-            </View>
+          <View style={styles.shortcutsRow}>
+            <Pressable
+              style={styles.smallButton}
+              onPress={() =>
+                router.push("/(tabs)/favorite/favorites")
+              }
+            >
+              <View style={styles.iconContainer}>
+                <Ionicons
+                  name="star"
+                  size={28}
+                  color={colors.favorite}
+                />
+              </View>
 
-            <Text style={styles.featuredTitle}>
-              {getTranslation("home.button.saved", language)}
-            </Text>
-          </Pressable>
+              <Text style={styles.featuredTitle}>
+                {getTranslation("home.button.saved", language)}
+              </Text>
+            </Pressable>
+
+            <Pressable
+              style={styles.smallButton}
+              onPress={() => router.push("/packing")}
+            >
+              <View style={styles.iconContainer}>
+                <Ionicons
+                  name="clipboard-outline"
+                  size={28}
+                  color={colors.primary}
+                />
+              </View>
+
+              <Text style={styles.featuredTitle}>
+                {getTranslation("home.button.packing", language)}
+              </Text>
+            </Pressable>
+          </View>
         </View>
-    </ScrollView>
-  </Container>
+      </ScrollView>
+    </Container>
   );
 }
 
@@ -125,18 +125,10 @@ function ButtonRow({
 }: {
   children: ReactNode;
 }) {
-  const styles = useRowStyles();
-
-  return (
-    <View style={styles.row}>
-      {children}
-    </View>
-  );
-}
-
-function useRowStyles() {
   const { colors } = useTheme();
-  return createStyles(colors);
+  const styles = createStyles(colors);
+
+  return <View style={styles.row}>{children}</View>;
 }
 
 type TileProps = {
@@ -193,21 +185,8 @@ const createStyles = (colors: AppColors) =>
       fontWeight: "700",
     },
 
-    subtitle: {
-      color: colors.text.muted,
-      fontSize: 15,
-      marginTop: 5,
-    },
-
     section: {
       gap: 12,
-    },
-
-    sectionLabel: {
-      color: colors.text.muted,
-      fontSize: 12,
-      fontWeight: "700",
-      letterSpacing: 1.2,
     },
 
     sectionTitle: {
@@ -226,25 +205,10 @@ const createStyles = (colors: AppColors) =>
       columnGap: 12,
     },
 
-    fullWidthButton: {
+    shortcutsRow: {
+      flexDirection: "row",
       width: "100%",
-      height: 132,
-      backgroundColor: colors.background.card,
-      borderColor: colors.border.card,
-      borderWidth: 1,
-      borderRadius: 14,
-      justifyContent: "center",
-      alignItems: "center",
-      paddingHorizontal: 12,
-      paddingVertical: 12,
-      shadowColor: colors.text.main,
-      shadowOffset: {
-        width: 0,
-        height: 2,
-      },
-      shadowOpacity: 0.05,
-      shadowRadius: 5,
-      elevation: 2,
+      gap: 12,
     },
 
     smallButton: {
@@ -280,13 +244,6 @@ const createStyles = (colors: AppColors) =>
       fontSize: 19,
       fontWeight: "600",
       textAlign: "center",
-    },
-
-    description: {
-      color: colors.text.muted,
-      fontSize: 12,
-      textAlign: "center",
-      marginTop: 3,
     },
 
     buttonText: {

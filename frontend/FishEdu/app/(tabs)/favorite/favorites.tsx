@@ -153,6 +153,7 @@ export default function FavoritesScreen() {
       params: {
         id: String(fish.id),
         fish: JSON.stringify(fish),
+        fromFavorites: "true",
       },
     });
   };
@@ -164,6 +165,7 @@ export default function FavoritesScreen() {
         pathname: "/material/[id]",
         params: {
         id: String(material.id),
+        fromFavorites: "true",
         },
     });
     };
