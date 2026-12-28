@@ -1,17 +1,18 @@
 {
   "expo": {
-    "name": "FishEdu",
-    "slug": "FishEdu",
+    "name": "FishingOwl",
+    "slug": "FishingOwl",
     "version": "1.0.1",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "fishedu",
+    "scheme": "fishingowl",
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.anonymous.FishEdu",
+      "bundleIdentifier": "com.anonymous.FishingOwl",
       "infoPlist": {
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSLocationWhenInUseUsageDescription": "Your location is used to show local weather."
       }
     },
     "android": {
@@ -21,8 +22,9 @@
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
+      "permissions": ["ACCESS_COARSE_LOCATION", "ACCESS_FINE_LOCATION"],
       "predictiveBackGestureEnabled": false,
-      "package": "com.anonymous.FishEdu",
+      "package": "com.anonymous.FishingOwl",
       "versionCode": 2
     },
     "web": {

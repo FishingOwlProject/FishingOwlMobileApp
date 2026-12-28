@@ -7,11 +7,13 @@ import { router } from "expo-router";
 import { ReactNode } from "react";
 import {
   Pressable,
+  ScrollView,
   StyleSheet,
   Text,
   View,
-  ScrollView,
 } from "react-native";
+import LocationGate from "../components/Weather/LocationGate";
+import WeatherCardMain from "../components/Weather/WeatherCardMain";
 import { useLanguage } from "../hooks/useLanguage/useLanguage";
 import { getTranslation } from "../utils/translation/getTranslation";
 
@@ -22,16 +24,22 @@ export default function Index() {
 
   return (
     <Container>
-      <ScrollView
-        contentContainerStyle={styles.page}
-        showsVerticalScrollIndicator={false}
-      >
+      <View>
         <View style={styles.header}>
           <Text style={styles.heading}>
             {getTranslation("home.welcome", language)}
           </Text>
         </View>
-
+      
+      <LocationGate>
+        {(coords) => <WeatherCardMain {...coords} />}
+      </LocationGate>
+      
+      </View>
+      <ScrollView
+        contentContainerStyle={styles.page}
+        showsVerticalScrollIndicator={false}
+      >
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>
             {getTranslation("home.explore", language)}
@@ -173,10 +181,11 @@ const createStyles = (colors: AppColors) =>
       flexGrow: 1,
       paddingBottom: 28,
       gap: 24,
+      marginTop: 32
     },
 
     header: {
-      marginBottom: 2,
+      marginBottom: 24,
     },
 
     heading: {
@@ -253,4 +262,7 @@ const createStyles = (colors: AppColors) =>
       textAlign: "center",
       lineHeight: 21,
     },
+    weatherCard: {
+      marginBottom: 24
+    }
   });

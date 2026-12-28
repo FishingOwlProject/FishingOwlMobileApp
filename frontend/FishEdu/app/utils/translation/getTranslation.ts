@@ -1,6 +1,6 @@
 import { LanguageCode } from "@/app/constants/language";
-import { translations } from "./translations";
 import { capitalizeText } from "../capitalizeText";
+import { translations } from "./translations";
 
 export const getTranslation = (
   key: keyof typeof translations.pl | keyof typeof translations.en,

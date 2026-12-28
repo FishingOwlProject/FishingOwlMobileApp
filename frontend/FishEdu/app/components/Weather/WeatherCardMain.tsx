@@ -1,0 +1,228 @@
+import { Ionicons } from "@expo/vector-icons";
+import { useRouter } from "expo-router";
+import { Image, Pressable, StyleSheet, Text, View } from "react-native";
+
+import { AppColors } from "@/app/constants/theme";
+import { useTheme } from "@/app/hooks/useTheme/useTheme";
+import { useTranslation } from "@/app/hooks/useTranslation/useTranslation";
+import { useFetchTodayWeather } from "@/app/hooks/weather/useFetchTodayWeather";
+import { useFetchWeatherForecast } from "@/app/hooks/weather/useFetchWeatherForecast";
+
+type WeatherCardMainProps = {
+  latitude: number;
+  longitude: number;
+}
+
+export default function WeatherCardMain({
+  latitude,
+  longitude,
+}: WeatherCardMainProps) {
+  const { t } = useTranslation()
+  
+  const { colors } = useTheme();
+  const styles = createStyles(colors);
+  const router = useRouter();
+  const {
+    data: currentWeather,
+    loading: currentLoading,
+    error: currentError,
+  } = useFetchTodayWeather({ latitude, longitude });
+
+  const {
+    data: forecast,
+    loading: forecastLoading,
+  } = useFetchWeatherForecast({ latitude, longitude });
+  
+  const todayForecast = forecast?.forecastday[0]?.hour ?? [];
+
+  const rainChance = todayForecast.length
+    ? Math.max(...todayForecast.map((hour) => hour.chanceOfRain ?? 0))
+    : null;
+
+  if (currentLoading || forecastLoading) {
+    return (
+      <View style={styles.card}>
+        <Text style={styles.muted}>{t("weather.loading")}</Text>
+      </View>
+    )
+  }
+
+  if (currentError || !currentWeather) {
+    return (
+      <Pressable
+        style={styles.card}
+        onPress={() => router.push("/(tabs)/weather")}
+      >
+        <View style={styles.header}>
+          <Ionicons name="cloud-outline" size={24} color={colors.primary} />
+          <Text style={styles.title}>{t("weather.title")}</Text>
+        </View>
+        <Text style={styles.muted}>
+          {t("weather.unavailableMessage")}
+        </Text>
+        <Text style={styles.link}>{t("weather.tapForForecast")} →</Text>
+      </Pressable>
+    );
+  }
+
+  const condition = currentWeather.condition;
+
+  return (
+    <Pressable
+      style={styles.card}
+      onPress={() => router.push("/(tabs)/weather")}
+    >
+      <View style={styles.header}>
+        <View>
+          <Text style={styles.title}>{t("weather.today")}</Text>
+          <Text style={styles.muted}>
+            {condition?.text ?? t("weather.currentConditions")}
+          </Text>
+        </View>
+
+        {condition?.icon ? (
+          <Image
+            source={{ uri: `https:${condition.icon}` }}
+            style={styles.weatherIcon}
+          />
+        ) : (
+          <Ionicons
+            name="partly-sunny-outline"
+            size={42}
+            color={colors.primary}
+          />
+        )}
+      </View>
+
+      <View style={styles.temperatureContainer}>
+        <Text style={styles.temperature}>
+          {currentWeather.tempC ?? "--"}°
+        </Text>
+
+        <View>
+          <Text style={styles.temperatureUnit}>C</Text>
+          <Text style={styles.muted}>
+            {t("weather.feelsLike")} {currentWeather.feelslikeC ?? "--"}°
+          </Text>
+        </View>
+      </View>
+
+      <View style={styles.metrics}>
+        <Metric
+          icon="water-outline"
+          label={t("weather.humidity")}
+          value={`${currentWeather.humidity ?? "--"}%`}
+          colors={colors}
+        />
+
+        <Metric
+          icon="speedometer-outline"
+          label={t("weather.wind")}
+          value={`${currentWeather.windKph ?? "--"} km/h`}
+          colors={colors}
+        />
+
+        <Metric
+          icon="rainy-outline"
+          label={t("weather.rainChance")}
+          value={rainChance === null ? "--" : `${rainChance}%`}
+          colors={colors}
+        />
+      </View>
+
+      <View style={styles.footer}>
+        <Text style={styles.link}>{t("weather.viewForecast")}</Text>
+        <Ionicons name="chevron-forward" size={18} color={colors.primary} />
+      </View>
+    </Pressable>
+  );
+}
+
+function Metric({
+  icon,
+  label,
+  value,
+  colors,
+}: {
+  icon: keyof typeof Ionicons.glyphMap;
+  label: string;
+  value: string;
+  colors: AppColors;
+}) {
+  return (
+    <View style={{ flex: 1, gap: 5 }}>
+      <Ionicons name={icon} size={19} color={colors.secondary} />
+      <Text style={{ color: colors.text.main, fontWeight: "600" }}>
+        {value}
+      </Text>
+      <Text style={{ color: colors.text.muted, fontSize: 11 }}>
+        {label}
+      </Text>
+    </View>
+  );
+}
+
+const createStyles = (colors: AppColors) =>
+  StyleSheet.create({
+    card: {
+      backgroundColor: colors.background.card,
+      borderRadius: 18,
+      borderWidth: 1,
+      borderColor: colors.border.card,
+      padding: 16,
+      gap: 16,
+    },
+    header: {
+      flexDirection: "row",
+      justifyContent: "space-between",
+      alignItems: "center",
+    },
+    title: {
+      color: colors.text.main,
+      fontSize: 17,
+      fontWeight: "700",
+    },
+    muted: {
+      color: colors.text.muted,
+      fontSize: 13,
+    },
+    weatherIcon: {
+      width: 52,
+      height: 52,
+    },
+    temperatureContainer: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 8,
+    },
+    temperature: {
+      color: colors.text.main,
+      fontSize: 52,
+      fontWeight: "700",
+    },
+    temperatureUnit: {
+      color: colors.text.main,
+      fontSize: 18,
+      fontWeight: "600",
+    },
+    metrics: {
+      flexDirection: "row",
+      borderTopWidth: 1,
+      borderTopColor: colors.border.subtle,
+      paddingTop: 14,
+      gap: 10,
+    },
+    footer: {
+      flexDirection: "row",
+      justifyContent: "space-between",
+      alignItems: "center",
+      borderTopWidth: 1,
+      borderTopColor: colors.border.subtle,
+      paddingTop: 12,
+    },
+    link: {
+      color: colors.primary,
+      fontWeight: "600",
+      fontSize: 13,
+    },
+  });
