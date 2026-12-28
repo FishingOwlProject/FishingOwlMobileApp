@@ -188,13 +188,6 @@ export default function PackingListsScreen() {
           </Text>
         </View>
 
-        <View style={styles.headerIcon}>
-          <Ionicons
-            name="clipboard-outline"
-            size={27}
-            color={colors.primary}
-          />
-        </View>
       </View>
 
       <Pressable
@@ -252,9 +245,8 @@ export default function PackingListsScreen() {
 const createStyles = (colors: AppColors) =>
   StyleSheet.create({
     header: {
-      flexDirection: "row",
       alignItems: "center",
-      justifyContent: "space-between",
+      justifyContent: "center",
       marginTop: 24,
       marginBottom: 24,
     },
@@ -262,11 +254,13 @@ const createStyles = (colors: AppColors) =>
       color: colors.text.main,
       fontSize: 28,
       fontWeight: "700",
+      textAlign: 'center',
     },
     subtitle: {
       color: colors.text.muted,
       fontSize: 14,
       marginTop: 5,
+      textAlign: "center",
     },
     headerIcon: {
       width: 52,

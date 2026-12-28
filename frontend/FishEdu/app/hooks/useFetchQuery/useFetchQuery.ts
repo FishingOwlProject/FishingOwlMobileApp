@@ -73,19 +73,6 @@ export function useFetchQuery<T>({
           const shouldForceFetch = forceFetchRef.current;
           forceFetchRef.current = false;
 
-          if (
-            !shouldForceFetch &&
-            cacheValid &&
-            cachedEntry
-          ) {
-
-            if (isActive) {
-              setData(cachedEntry.value);
-            }
-
-            return;
-          }
-
           const url = `${getBaseApiUrl()}/${endpoint}`;
           const apiData = await fetchData<T>(url, language);
 

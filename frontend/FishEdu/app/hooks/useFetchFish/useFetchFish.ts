@@ -1,3 +1,4 @@
+
 import { FishGetResponse } from "@/app/api/fish"
 import { useFetchQuery } from "../useFetchQuery/useFetchQuery"
 import { useLanguage } from "../useLanguage/useLanguage"
@@ -14,6 +15,7 @@ export const useFetchFish = (
     ? `fish/search/${encodeURIComponent(normalizedName)}?language=${encodeURIComponent(language)}&publicationStatus=published`
     : `fish?language=${encodeURIComponent(language)}&publicationStatus=published`
 
+
   const {
     data,
     error,
@@ -25,6 +27,7 @@ export const useFetchFish = (
       : "fish_all",
     language,
   })
+
 
   return {
     data,
