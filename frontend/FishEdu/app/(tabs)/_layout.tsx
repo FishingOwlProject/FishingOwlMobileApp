@@ -85,6 +85,7 @@ export default function TabsLayout() {
       <Tabs.Screen
       name="articles/index"
       options={{
+        headerShown: false,
         title: getTranslation('tabs.articles', languageCode),
         tabBarIcon: ({ color, size }) => (
           <Ionicons name="newspaper-outline" size={size} color={color} />
@@ -143,14 +144,6 @@ export default function TabsLayout() {
 
       <Tabs.Screen
         name="ecoTips"
-        options={{
-          href: null,
-          headerShown: false,
-        }}
-      />
-
-      <Tabs.Screen
-        name="recipe"
         options={{
           href: null,
           headerShown: false,

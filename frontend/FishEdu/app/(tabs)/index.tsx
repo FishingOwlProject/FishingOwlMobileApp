@@ -47,10 +47,10 @@ export default function Index() {
               />
 
               <Tile
-                icon="receipt"
+                icon="newspaper"
                 color={colors.primary}
-                title={getTranslation("home.button.recipes", language)}
-                onPress={() => router.push("/recipe/search")}
+                title={getTranslation("tabs.articles", language)}
+                onPress={() => router.push("/(tabs)/articles")}
               />
             </ButtonRow>
 
@@ -63,7 +63,7 @@ export default function Index() {
               />
 
               <Tile
-                icon="leaf"
+                icon="water"
                 color={colors.secondary}
                 title={getTranslation("home.button.ecoTips", language)}
                 onPress={() => router.push("/ecoTips")}

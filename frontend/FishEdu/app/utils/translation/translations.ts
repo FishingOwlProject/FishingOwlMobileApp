@@ -19,9 +19,8 @@ export const translations = {
     
     'home.welcome': 'Witaj, użytkowniku!',
     'home.button.begginerGuide': 'Niezbędnik początkującego',
-    'home.button.ecoTips': 'Ekologicznie wędkowanie',
+    'home.button.ecoTips': 'Jak zachować się nad wodą',
     'home.button.fishingMethods': 'Techniki połowu',
-    'home.button.recipes': 'Kuchnia wędkarza',
     'home.button.fishProtection': 'Okresy i wymary ochronne',
     'home.button.packing': 'Moje listy',
     'home.button.saved': 'Zapisane',
@@ -55,9 +54,7 @@ export const translations = {
     'fishDetails.native': 'Gatunek rodzimy',
 
     
-    'ecoTips.heading': 'Ekologicznie wędkowanie',
-    'recipes.search': 'Wyszukaj zanęty i przynęty...',
-    'recipes.search.back': 'Cofnij',
+    'ecoTips.heading': 'Jak zachować się nad wodą',
     
     'education.search': 'Wyszukaj...',
     'education.level.title': 'Poziom zaawansowania',
@@ -216,13 +213,9 @@ export const translations = {
     'fishingMethods.back': 'Cofnij',
     'fishingMethods.title': 'Techniki połowu',
     'fishingMethods.viewMethod': 'Zobacz metodę',
-    'fishingMethods.setups': 'Zestawy',
-    'fishingMethods.setupComponents': 'Elementy zestawu',
     'fishingMethods.loading': 'Ładowanie...',
     'fishingMethods.tryAgain': 'Spróbuj ponownie',
     'fishingMethods.emptyList': 'Brak dostępnych metod połowu',
-    'fishingMethods.emptySetups': 'Brak dostępnych zestawów dla tej metody połowu',
-    'fishingMethods.emptySetupComponents': 'Brak dostępnych elementów dla tego zestawu',
     'fishingMethods.loadDetailsError': 'Nie udało się pobrać szczegółów metody połowu',
     'fishingMethods.methodNotFound': 'Nie znaleziono wybranej metody połowu',
     'fishingMethods.loadError': 'Nie udało się pobrać metod połowu.',
@@ -232,11 +225,10 @@ export const translations = {
 
     'beginnerEssentials.protectedCatch.errorTitle': 'Nie udało się pobrać danych',
     'beginnerEssentials.protectedCatch.errorMessage': 'Nie udało się pobrać danych o rybach chronionych. Sprawdź połączenie z internetem i spróbuj ponownie.',
-    'beginnerEssentials.ecoTips': 'Wędkarskie porady ekologiczne',
+    'beginnerEssentials.ecoTips': 'Jak zachować się nad wodą',
     'beginnerEssentials.fishHandling': 'Jak obchodzić się z rybami',
     'beginnerEssentials.glossary': 'Podstawowy słownik wędkarski',
     'beginnerEssentials.equipment': 'Niezbędne wyposażenie',
-    'beginnerEssentials.recipes': 'Przepisy na przynęty i zanęty',
     'beginnerEssentials.protectedCatch': 'Co zrobić, gdy złowisz gatunek chroniony',
     'beginnerEssentials.title': 'Niezbędnik początkującego',
 
@@ -316,9 +308,8 @@ export const translations = {
         
     'home.welcome': 'Welcome, user!',
     'home.button.begginerGuide': 'Beginner\'s Essentials',
-    'home.button.ecoTips': 'Responsible Fishing',
+    'home.button.ecoTips': 'Waterside Etiquette',
     'home.button.fishingMethods': 'Fishing Techniques',
-    'home.button.recipes': "Fishermans' Kitchen",
     'home.button.fishProtection': 'Protective Seasons and Size Limits',
     'home.button.packing': 'My lists',
     'home.button.saved': 'Saved',
@@ -352,10 +343,7 @@ export const translations = {
     'fishDetails.invasive': 'Invasive species',
     'fishDetails.native': 'Native species',
     
-    'ecoTips.heading': 'Responsible Fishing',
-    
-    'recipes.search': 'Search baits and groundbaits...',
-    'recipes.search.back': 'Back',
+    'ecoTips.heading': 'Waterside Etiquette',
     
     'education.search': 'Search...',
     'education.level.title': 'Experience level',
@@ -513,13 +501,9 @@ export const translations = {
     'fishingMethods.title': 'Fishing Techniques',
     'fishingMethods.back': 'Back',
     'fishingMethods.viewMethod': 'View method',
-    'fishingMethods.setups': 'Setups',
-    'fishingMethods.setupComponents': 'Setup components',
     'fishingMethods.loading': 'Loading...',
     'fishingMethods.tryAgain': 'Try again',
     'fishingMethods.emptyList': 'No fishing methods available',
-    'fishingMethods.emptySetups': 'No setups available for this fishing method',
-    'fishingMethods.emptySetupComponents': 'No components available for this setup',
     'fishingMethods.loadDetailsError': 'Failed to load fishing method details',
     'fishingMethods.methodNotFound': 'Selected fishing method not found',
     'fishingMethods.loadError': 'Failed to load fishing methods.',
@@ -528,11 +512,10 @@ export const translations = {
 
     'beginnerEssentials.protectedCatch.errorTitle': 'Failed to fetch data',
     'beginnerEssentials.protectedCatch.errorMessage': 'Failed to fetch protected fish data. Please check your internet connection and try again.',
-    'beginnerEssentials.ecoTips': 'Eco-friendly fishing tips',
+    'beginnerEssentials.ecoTips': 'Waterside Etiquette',
     'beginnerEssentials.fishHandling': 'How to handle fish',
     'beginnerEssentials.glossary': 'Basic fishing glossary',
     'beginnerEssentials.equipment': 'Essential fishing equipment',
-    'beginnerEssentials.recipes': 'Bait and groundbait recipes',
     'beginnerEssentials.protectedCatch': 'What to do if you catch a protected species',
     'beginnerEssentials.title': "Beginner's essentials",
 

@@ -41,7 +41,7 @@ export default function EcoTips() {
         <View style={styles.headingRow}>
           <View style={styles.headingIcon}>
             <Ionicons
-              name="leaf-outline"
+              name="water-outline"
               size={27}
               color={colors.primary}
             />
