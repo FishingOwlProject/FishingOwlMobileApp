@@ -28,7 +28,7 @@ export default function Index() {
       >
         <View style={styles.header}>
           <Text style={styles.heading}>
-            {getTranslation("home.welcome", language)} 👋
+            {getTranslation("home.welcome", language)} 
           </Text>
 
         </View>
@@ -37,7 +37,7 @@ export default function Index() {
 
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>
-            Odkrywaj
+            {getTranslation("home.explore", language)}
           </Text>
 
           <View style={styles.tilesContainer}>
@@ -93,7 +93,7 @@ export default function Index() {
 
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>
-            Twoje skróty
+            {getTranslation("home.shortcuts", language)}
           </Text>
 
           <Pressable

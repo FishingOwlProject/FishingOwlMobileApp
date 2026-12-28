@@ -13,7 +13,7 @@ export const translations = {
     'tabs.settings': 'Ustawienia',
     'tabs.fishSearch': 'Atlas ryb',
     'tabs.records': 'Rekordy',
-    'tabs.journal': 'Dziennik',
+    'tabs.journal': 'Moje wyprawy',
     'tabs.articles': 'Artykuły',
     
     
@@ -24,6 +24,8 @@ export const translations = {
     'home.button.recipes': 'Kuchnia wędkarza',
     'home.button.fishProtection': 'Okresy i wymary ochronne',
     'home.button.saved': 'Zapisane',
+    'home.explore': 'Odkrywaj',
+    'home.shortcuts': 'Twoje skróty',
     
     'fishSearch.name': 'nazwa',
     'fishSearch.environment': 'środowisko',
@@ -248,7 +250,7 @@ export const translations = {
     'tabs.settings': 'Settings',
     'tabs.fishSearch': 'Fish Guide',
     'tabs.records': 'Records',
-    'tabs.journal': 'Journal',
+    'tabs.journal': 'Fishing Trips',
     'tabs.articles': 'Articles',
 
         
@@ -259,6 +261,8 @@ export const translations = {
     'home.button.recipes': "Fishermans' Kitchen",
     'home.button.fishProtection': 'Protective Seasons and Size Limits',
     'home.button.saved': 'Saved',
+    'home.explore': 'Explore',
+    'home.shortcuts': 'Shortcuts',
 
 
     'fishSearch.name': 'name',
