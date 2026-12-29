@@ -29,9 +29,9 @@ export default function HomeActions() {
       />
 
       <HomeActionCard
-        icon="receipt"
-        label={getTranslation("home.button.recipes", language)}
-        onPress={() => router.push("/recipe/search")}
+        icon="newspaper"
+        label={getTranslation("tabs.articles", language)}
+        onPress={() => router.push("/(tabs)/articles")}
       />
 
       <HomeActionCard

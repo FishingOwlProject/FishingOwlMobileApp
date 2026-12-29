@@ -56,15 +56,6 @@ export default function BeginnerEssentialsHome() {
         }),
     },
     {
-      id: "recipes",
-      title: getTranslation("beginnerEssentials.recipes", languageCode),
-      onPress: () =>
-        router.push({
-          pathname: "/recipe/search",
-          params: { from: "beginnerEssentials" },
-        }),
-    },
-    {
       id: "protectedCatch",
       title: getTranslation("beginnerEssentials.protectedCatch", languageCode),
       onPress: () =>
