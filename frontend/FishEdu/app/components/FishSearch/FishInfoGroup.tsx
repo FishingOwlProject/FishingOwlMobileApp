@@ -38,6 +38,5 @@ const createStyles = (colors: AppColors) => StyleSheet.create({
     color: colors.text.main,
     fontSize: 18,
     fontWeight: 600,
-    wordWrap: 'break-word'
   }
 })
