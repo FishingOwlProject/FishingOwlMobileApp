@@ -33,6 +33,22 @@ export default function Index() {
             <Text style={styles.heading}>
               {getTranslation("home.welcome", language)}
             </Text>
+
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={getTranslation("tabs.settings", language)}
+              onPress={() => router.push("/(tabs)/settings")}
+              style={({ pressed }) =>[
+                styles.settingsButton,
+                pressed && { opacity: 0.6 },
+              ]}
+            >
+              <Ionicons
+              name="settings-outline"
+              size={25}
+              color={colors.text.main}
+              />
+            </Pressable>
           </View>
           
           <LocationGate>
@@ -179,20 +195,44 @@ const createStyles = (colors: AppColors) =>
   StyleSheet.create({
     page: {
       flexGrow: 1,
-      paddingBottom: 80,
+      paddingBottom: 32,
       gap: 24,
-      marginTop: 32
+      marginTop: 4
     },
 
     header: {
-      marginBlock: 8,
-      paddingBlock: 24
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-between",
+      marginVertical: 8,
+      paddingVertical: 16,
+      gap: 12,
     },
 
     heading: {
+      flex: 1,
       color: colors.text.main,
       fontSize: 32,
       fontWeight: "700",
+    },
+
+    settingsButton: {
+      width: 46,
+      height: 46,
+      borderRadius: 23,
+      justifyContent: "center",
+      alignItems: "center",
+      backgroundColor: colors.background.card,
+      borderWidth: 1,
+      borderColor: colors.border.card,
+      shadowColor: colors.text.main,
+      shadowOffset: {
+        width: 0,
+        height: 2,
+      },
+      shadowOpacity: 0.05,
+      shadowRadius: 5,
+      elevation: 2,
     },
 
     section: {

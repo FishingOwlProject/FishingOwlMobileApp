@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { router } from "expo-router";
+import BackButton from "@/app/components/ui/BackButton";
 
 import {
   ActivityIndicator,
@@ -54,6 +56,13 @@ export default function Settings() {
 
   return (
     <Container>
+      <View style={styles.backButtonContainer}>
+      <BackButton
+      variant="text"
+      label={getTranslation("common.back", languageCode)}
+      onPress={() => router.replace("/(tabs)")}
+      />
+      </View>
       <ScrollView
         style={styles.scroll}
         contentContainerStyle={styles.container}
@@ -470,6 +479,10 @@ const handleFeedbackDismiss = () => {
 
 const createStyles = (colors: AppColors) =>
   StyleSheet.create({
+  
+    backButtonContainer: {
+      marginBottom: 20,
+    },
     scroll: {
       flex: 1,
       backgroundColor: colors.background.app,
