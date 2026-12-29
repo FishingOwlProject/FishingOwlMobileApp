@@ -110,6 +110,7 @@ export const translations = {
     'education.quiz.retry': 'Rozwiąż ponownie',
     'education.pdf.defaultTitle': 'PDF',
     'education.pdf.downloading': 'Pobieranie dokumentu...',
+    'education.pdf.openExternal': 'Otwórz lub udostępnij PDF',
     'education.pdf.error': 'Nie udało się wczytać dokumentu.',
     'education.video.defaultTitle': 'Film',
     'education.video.notFound': 'Nie udało się znaleźć filmu.',
@@ -196,8 +197,14 @@ export const translations = {
     'settings.title': 'Ustawienia',
     'settings.language': 'Język',
     'settings.chooseLanguage': 'Wybierz język',
- 
- 
+
+    'records.photoTooLarge': 'Zdjęcie jest za duże',
+    'records.photoError': 'Nie udało się dodać zdjęcia',
+    'records.changePhoto': 'Zmień zdjęcie',
+    'records.addPhoto': 'Dodaj zdjęcie',
+    'records.removePhoto': 'Usuń zdjęcie',
+
+
     'settings.backup.title': 'Dane i kopie zapasowe',
     'settings.backup.export': 'Eksportuj Moje wyprawy',
     'settings.backup.exportDescription': 'Zapisz wyprawy i zdjęcia w pliku ZIP.',
@@ -385,7 +392,6 @@ export const translations = {
     'fishSearch.searchFish': 'search fish...',
     'fishSearch.fishNotFound': 'No fish found',
     'fishSearch.results': 'Fish guide',
-    'fishSearch.filter.all': 'All',
     'fishSearch.filterAll': 'All',
     'fishSearch.filterNative': 'Native',
     'fishSearch.filterInvasive': 'Invasive',
@@ -463,6 +469,7 @@ export const translations = {
     'education.pdf.defaultTitle': 'PDF',
     'education.pdf.downloading': 'Downloading document...',
     'education.pdf.error': 'Could not load the document.',
+    'education.pdf.openExternal': 'Open or share PDF',
     'education.video.defaultTitle': 'Video',
     'education.video.notFound': 'Could not find the video.',
  
@@ -548,7 +555,13 @@ export const translations = {
     'settings.title': 'Settings',
     'settings.language': 'Language',
     'settings.chooseLanguage': 'Choose language',
- 
+
+    'records.photoTooLarge': 'The photo is too large',
+    'records.photoError': 'Failed to add photo',
+    'records.changePhoto': 'Change photo',
+    'records.addPhoto': 'Add photo',
+    'records.removePhoto': 'Remove photo',
+
     'settings.backup.title': 'Data and backups',
     'settings.backup.export': 'Export My Fishing Trips',
     'settings.backup.exportDescription': 'Save trips and photos in a ZIP file.',

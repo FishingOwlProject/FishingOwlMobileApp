@@ -1,4 +1,4 @@
-
+import type { ComponentRef } from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Modal,
@@ -50,8 +50,8 @@ export default function PackingItemModal({
   const { languageCode } = useLanguage();
   const isPolish = languageCode === "pl";
 
-  const selectedItemsRef = useRef<View>(null);
-  const scrollViewRef = useRef<ScrollView>(null);
+  const scrollViewRef = useRef<ComponentRef<typeof ScrollView>>(null);
+  const selectedItemsRef = useRef<ComponentRef<typeof View>>(null);
 
   const [selectedItems, setSelectedItems] = useState<SelectedItem[]>([]);
   const [saving, setSaving] = useState(false);
