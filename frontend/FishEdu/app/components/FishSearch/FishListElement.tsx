@@ -4,13 +4,8 @@ import { AppColors } from "@/app/constants/theme";
 import { useTheme } from "@/app/hooks/useTheme/useTheme";
 import { getBaseURL } from "@/app/utils/getBaseURL";
 import { router } from "expo-router";
-import {
-  Image,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native"
+import { Image } from "expo-image"
 
 type LocalProps = {
   fish: FishGetResponse;
@@ -51,6 +46,8 @@ export default function FishListElement({
             : undefined,
         }}
         style={styles.image}
+        contentFit="cover"
+        contentPosition="left center"
       />
 
       <View style={styles.content}>
@@ -119,11 +116,10 @@ const createStyles = (colors: AppColors) =>
     },
 
     image: {
-      width: 112,
+      width: 110,
       height: 98,
       borderRadius: 10,
       backgroundColor: colors.background.secondarySoft,
-      resizeMode: "cover",
     },
 
     content: {

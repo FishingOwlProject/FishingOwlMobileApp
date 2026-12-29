@@ -9,13 +9,13 @@ import BackButton from "@/app/components/ui/BackButton";
 
 import Ionicons from "@expo/vector-icons/Ionicons";
 import {
-  Image,
   Modal,
   Pressable,
   StyleSheet,
   Text,
   View,
 } from "react-native";
+import { Image } from "expo-image";
 
 type Props = {
   imageUri?: string;
@@ -56,7 +56,8 @@ export default function FishDetailsHeader({
             <Image
               source={{ uri: imageUri }}
               style={styles.heroImage}
-              resizeMode="cover"
+              contentFit="cover"
+              contentPosition="left center"
             />
           </Pressable>
         ) : (

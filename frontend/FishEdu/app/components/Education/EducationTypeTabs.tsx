@@ -4,15 +4,16 @@ import { useLanguage } from "@/app/hooks/useLanguage/useLanguage";
 import { getTranslation } from "@/app/utils/translation/getTranslation";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 
-export type EducationTab = "all" | "video" | "pdf" | "quiz";
+export type EducationTab = "all" | "video" | "pdf" | "quiz" | "flashcards";
 
-const tabs: EducationTab[] = ["all", "video", "pdf", "quiz"];
+const tabs: EducationTab[] = ["all", "video", "pdf", "quiz", "flashcards"];
 
 const tabTranslationKeys = {
   all: "education.tab.all",
   video: "education.tab.video",
   pdf: "education.tab.pdf",
   quiz: "education.tab.quiz",
+  flashcards: "education.tab.flashcards",
 } as const;
 
 type Props = { value: EducationTab; onChange: (type: EducationTab) => void };
@@ -46,7 +47,7 @@ export default function EducationTypeTabs({ value, onChange }: Props) {
 const createStyles = (colors: AppColors) => StyleSheet.create({
   tabArea: { minHeight: 43, overflow: "visible", position: "relative", zIndex: 1 },
   tabScroll: { flexGrow: 0, overflow: "visible" },
-  tabList: { alignItems: "flex-start", gap: 26, paddingBottom: 4 },
+  tabList: { alignItems: "flex-start", gap: 16, paddingBottom: 4 },
   tabButton: { alignSelf: "flex-start", borderBottomColor: "transparent", borderBottomWidth: 3, height: 39, justifyContent: "center" },
   tabButtonActive: { borderBottomColor: colors.primary },
   tabText: { color: colors.text.main, fontSize: 15, fontWeight: "600" },
