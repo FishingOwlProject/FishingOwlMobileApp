@@ -9,6 +9,21 @@ const STORAGE_KEY = "@packing_lists";
 export function usePackingList(id: string) {
   const [list, setList] = useState<PackingList | null>(null);
   const [loading, setLoading] = useState(true);
+  const [previousItems, setPreviousItems] = useState<string[]>([]);
+
+  const getUniqueItemNames = (lists: PackingList[]) => {
+    const names = lists.flatMap((packingList) =>
+      packingList.items.map((item) => item.name.trim())
+    );
+
+    return Array.from(
+      new Map(
+        names
+          .filter(Boolean)
+          .map((name) => [name.toLowerCase(), name])
+      ).values()
+    );
+  };
 
   const loadList = useCallback(async () => {
     try {
@@ -20,6 +35,7 @@ export function usePackingList(id: string) {
       const currentList = lists.find((item) => item.id === id);
 
       setList(currentList ?? null);
+      setPreviousItems(getUniqueItemNames(lists));
     } catch (error) {
       console.error("Błąd pobierania listy:", error);
       setList(null);
@@ -47,6 +63,7 @@ export function usePackingList(id: string) {
       );
 
       setList(updatedList);
+      setPreviousItems(getUniqueItemNames(updatedLists));
 
       return true;
     } catch (error) {
@@ -70,6 +87,26 @@ export function usePackingList(id: string) {
       items: [...list.items, newItem],
     });
   };
+
+
+    const addItems = async (
+    items: { name: string; quantity: number }[]
+    ) => {
+    if (!list || items.length === 0) return false;
+
+    const newItems: PackingItem[] = items.map((item) => ({
+        id: `${Date.now()}-${Math.random()}`,
+        name: item.name.trim(),
+        quantity: item.quantity,
+        isPacked: false,
+    }));
+
+    return saveList({
+        ...list,
+        items: [...list.items, ...newItems],
+    });
+    };
+
 
   const editItem = async (
     itemId: string,
@@ -124,8 +161,10 @@ export function usePackingList(id: string) {
     loadList,
     saveList,
     addItem,
+    addItems,
     editItem,
     togglePacked,
     deleteItem,
+    previousItems,
   };
 }
