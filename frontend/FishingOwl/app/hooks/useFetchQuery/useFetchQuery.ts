@@ -41,6 +41,7 @@ export function useFetchQuery<T>({
     useCallback(() => {
       let isActive = true;
 
+      
       async function loadData() {
         setLoading(true);
         setError(null);
@@ -64,28 +65,12 @@ export function useFetchQuery<T>({
                   ? cachedEntry.value
                   : []
               );
-
-              console.info('Fetched from cache')
             }
 
             return;
           }
-
 
           const shouldForceFetch = forceFetchRef.current;
-
-          if (!isConnected) {
-            if (isActive) {
-              setData(
-                cacheValid && cachedEntry
-                  ? cachedEntry.value
-                  : []
-              );
-            }
-
-            return;
-          }
-
           forceFetchRef.current = false;
 
           if (cacheValid && cachedEntry && !shouldForceFetch) {
@@ -100,14 +85,7 @@ export function useFetchQuery<T>({
           const url = `${getBaseApiUrl()}/${endpoint}`;
           const apiData = await fetchData<T>(url, language);
 
-
-          if (!isActive) {
-            return;
-          }
-
-          console.info("[useFetchQuery] API request successful:", {
-            receivedItems: apiData.length,
-          });
+          if (!isActive) return;
 
           setData(apiData);
 
@@ -133,6 +111,7 @@ export function useFetchQuery<T>({
           }
         }
       }
+
 
       loadData();
 
