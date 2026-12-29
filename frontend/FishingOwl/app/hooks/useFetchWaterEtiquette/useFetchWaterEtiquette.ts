@@ -6,8 +6,8 @@ export const useFetchWaterEtiquette = () => {
   const { language } = useLanguage()
 
   const { data } = useFetchQuery<WaterEtiquetteResponse>({
-    endpoint: "ecoTips",
-    localStorageId: "waterEqiguette",
+    endpoint: "waterEtiquette",
+    localStorageId: "waterEtiquette",
     language,
   })
 
