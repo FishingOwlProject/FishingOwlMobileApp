@@ -12,7 +12,6 @@ export default function TabsLayout() {
 
   return (
     <Tabs
-      initialRouteName="index"
       screenOptions={{
         sceneStyle: {
           backgroundColor: colors.background.app,
@@ -46,7 +45,7 @@ export default function TabsLayout() {
             <Ionicons
               name="document-text-outline"
               size={size}
-              color={color}
+              color={typeof color === "number" ? undefined : color ?? undefined}
             />
           ),
         }}
@@ -61,7 +60,7 @@ export default function TabsLayout() {
             <Ionicons
               name="library"
               size={size}
-              color={color}
+              color={typeof color === "number" ? undefined : color ?? undefined}
             />
           ),
         }}
@@ -76,7 +75,7 @@ export default function TabsLayout() {
             <Ionicons
               name="home"
               size={size}
-              color={color}
+              color={typeof color === "number" ? undefined : color ?? undefined}
             />
           ),
         }}
@@ -88,7 +87,7 @@ export default function TabsLayout() {
         headerShown: false,
         title: getTranslation('tabs.articles', languageCode),
         tabBarIcon: ({ color, size }) => (
-          <Ionicons name="newspaper-outline" size={size} color={color} />
+          <Ionicons name="newspaper-outline" size={size} color={typeof color === "number" ? undefined : color ?? undefined} />
         ),
         }}
       />
@@ -102,7 +101,7 @@ export default function TabsLayout() {
             <Ionicons
               name="settings"
               size={size}
-              color={color}
+              color={typeof color === "number" ? undefined : color ?? undefined}
             />
           ),
         }}
