@@ -57,10 +57,11 @@ export default function LocationGate({
           borderRadius: 18,
           padding: 16,
           gap: 12,
+          minHeight: 300
         }}
       >
-        {loading && <ActivityIndicator color={colors.primary} />}
-        <Text style={{ color: colors.text.muted }}>{message}</Text>
+        <Text style={{ color: colors.text.muted, fontSize: 64 }}>{message}</Text>
+        {loading && <ActivityIndicator color={colors.primary} size={"large"} />}
 
         {needsPermission && button(t("location.allow"), requestPermission)}
         {status === "denied" && button(t("location.openSettings"), Linking.openSettings)}

@@ -61,18 +61,16 @@ export default function WeatherCardMain({
     await requestPermission();
   };
 
-  // Permission is still being checked.
   if (status === "checking") {
     return (
       <View style={styles.card}>
         <Text style={styles.muted}>
-          Checking location permission...
+          {t("location.checking")}
         </Text>
       </View>
     );
   }
 
-  // Permission is not granted.
   if (status !== "granted") {
     return (
       <View style={styles.card}>
@@ -90,8 +88,8 @@ export default function WeatherCardMain({
 
         <Text style={styles.muted}>
           {status === "denied"
-            ? "Location permission is disabled. Enable it in your device settings to see local weather."
-            : "Allow location access to get weather information for your current location."}
+            ? t("location.disabled")
+            : t("location.permissionNeeded")}
         </Text>
 
         <Pressable
@@ -111,10 +109,10 @@ export default function WeatherCardMain({
 
           <Text style={styles.permissionButtonText}>
             {permissionLoading
-              ? "Please wait..."
+              ? t("location.pleaseWait")
               : status === "denied"
-                ? "Open settings"
-                : "Allow location"}
+                ? t("location.openSettings")
+                : t("location.allow")}
           </Text>
         </Pressable>
       </View>
@@ -134,7 +132,7 @@ export default function WeatherCardMain({
   if (currentLoading || forecastLoading) {
     return (
       <View style={styles.card}>
-        <Text style={styles.muted}>
+        <Text style={[styles.muted, styles.loading]}>
           {t("weather.loading")}
         </Text>
       </View>
@@ -159,12 +157,8 @@ export default function WeatherCardMain({
           </Text>
         </View>
 
-        <Text style={styles.muted}>
+        <Text style={[ styles.muted, styles.unavaiableData]}>
           {t("weather.unavailableMessage")}
-        </Text>
-
-        <Text style={styles.link}>
-          {t("weather.tapForForecast")} →
         </Text>
       </Pressable>
     );
@@ -213,7 +207,7 @@ export default function WeatherCardMain({
 
           <Text style={styles.muted}>
             {t("weather.feelsLike")}{" "}
-            {currentWeather.feelslikeC ?? "--"}°
+            {currentWeather.feelslikeC ?? "--"}°C
           </Text>
         </View>
       </View>
@@ -309,6 +303,7 @@ const createStyles = (colors: AppColors) =>
       borderColor: colors.border.card,
       padding: 16,
       gap: 16,
+      minHeight: 300
     },
     header: {
       flexDirection: "row",
@@ -378,4 +373,13 @@ const createStyles = (colors: AppColors) =>
       fontSize: 14,
       fontWeight: "600",
     },
+
+    loading: {
+      fontSize: 64,
+      fontWeight: 'bold'
+    },
+
+    unavaiableData: {
+      fontSize: 48
+    }
   });

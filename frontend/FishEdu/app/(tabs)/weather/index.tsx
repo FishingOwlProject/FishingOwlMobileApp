@@ -1,7 +1,6 @@
 import {
   ActivityIndicator,
   FlatList,
-  Pressable,
   StyleSheet,
   Text,
   View
@@ -23,6 +22,8 @@ import CurrentWeatherDetails from "../../components/Weather/CurrentWeatherDetail
 import DaySelector from "../../components/Weather/DaySelector";
 import { useFetchTodayWeather } from "../../hooks/weather/useFetchTodayWeather";
 import { useFetchWeatherForecast } from "../../hooks/weather/useFetchWeatherForecast";
+import BackButton from "@/app/components/ui/BackButton";
+import { router } from "expo-router";
 
 export default function WeatherScreen() {
   return (
@@ -48,7 +49,6 @@ function WeatherContent({ latitude, longitude }: Coords) {
     data: forecast,
     loading: forecastLoading,
     error,
-    refetch,
   } = useFetchWeatherForecast({ latitude, longitude });
 
   const days = forecast?.forecastday ?? [];
@@ -79,6 +79,10 @@ function WeatherContent({ latitude, longitude }: Coords) {
   if (error || !selectedForecast) {
     return (
       <Container>
+        <BackButton 
+          label={t('common.back')}
+          onPress={() => router.push('/')}
+        />
         <View style={styles.center}>
           <Ionicons
             name="cloud-offline-outline"
@@ -87,11 +91,8 @@ function WeatherContent({ latitude, longitude }: Coords) {
           />
           <Text style={styles.title}>{t("weather.unavailableTitle")}</Text>
           <Text style={styles.muted}>
-            {t("weather.checkConnection")}
+            {t("weather.unavailableMessage")}
           </Text>
-          <Pressable style={styles.retryButton} onPress={refetch}>
-            <Text style={styles.retryText}>{t("weather.retry")}</Text>
-          </Pressable>
         </View>
       </Container>
     );
@@ -99,6 +100,10 @@ function WeatherContent({ latitude, longitude }: Coords) {
 
   return (
     <Container>
+       <BackButton 
+          label={t('common.back')}
+          onPress={() => router.push('/')}
+        />
       <FlatList
         style={styles.screen}
         contentContainerStyle={styles.content}
@@ -122,17 +127,12 @@ function WeatherContent({ latitude, longitude }: Coords) {
               colors={colors}
             />
   
-            {deferredDay === 0 && currentWeather && (
-              <CurrentWeatherDetails
-                weather={currentWeather}
-                colors={colors}
-              />
-            )}
+            <CurrentWeatherDetails weather={currentWeather} colors={colors} />
             
             <DailyWeatherSummary
               day={selectedForecast}
               colors={colors}
-              isToday={selectedDay === 0}
+              isToday={deferredDay === 0}
             />
   
             <Text style={styles.sectionTitle}>{t("weather.forecastTitle")}</Text>
@@ -189,18 +189,6 @@ const createStyles = (colors: AppColors) =>
       padding: 24,
       gap: 10,
     },
-    retryButton: {
-      backgroundColor: colors.primary,
-      paddingHorizontal: 20,
-      paddingVertical: 11,
-      borderRadius: 12,
-      marginTop: 10,
-    },
-    retryText: {
-      color: colors.text.onPrimary,
-      fontWeight: "600",
-    },
-
     bottom: {
       paddingBottom: 12
     }

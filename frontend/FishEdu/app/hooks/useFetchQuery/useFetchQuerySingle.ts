@@ -109,6 +109,7 @@ export function useFetchQuerySingle<T>({
       localStorageId,
       language,
       isConnected,
+      apiLanguage
     ])
   );
 

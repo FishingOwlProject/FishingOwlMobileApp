@@ -6,8 +6,9 @@ export const translations = {
     'common.changeLanguage': 'Zmień język',
     'settings.darkMode': 'Tryb ciemny',
     'common.back': 'Cofnij',
+    'common.backToHome': 'Wróć na stronę główną',
     'common.description': 'Opis',
-
+ 
     'tabs.home': 'Strona główna',
     'tabs.education': 'Edukacja',
     'tabs.settings': 'Ustawienia',
@@ -34,8 +35,8 @@ export const translations = {
     'fishSearch.searchFish': 'Wyszukaj rybę...',
     'fishSearch.fishNotFound': 'Nie znaleziono ryb',
     'fishSearch.results': 'Atlas ryb',
-
-
+ 
+ 
     'fishDetails.back': 'cofnij',
     'fishDetails.favorite': 'ulubiona ryba',
     'fishDetails.noFishData': 'Nie udało się wczytać danych ryby',
@@ -94,7 +95,7 @@ export const translations = {
     'education.pdf.error': 'Nie udało się wczytać dokumentu.',
     'education.video.defaultTitle': 'Film',
     'education.video.notFound': 'Nie udało się znaleźć filmu.',
-
+ 
     'journal.title': 'Moje wyprawy',
     'journal.trips': 'wypraw',
     'journal.items': 'ryb',
@@ -156,7 +157,7 @@ export const translations = {
     'journal.weekdayFri': 'Pt',
     'journal.weekdaySat': 'So',
     'journal.weekdaySun': 'Nd',
-
+ 
     'favorites.syncError': 'Błąd synchronizacji z serwerem',
     'favorites.retry': "Dotknij, aby spróbować ponownie",
     'favorites.emptyTitle': "Brak zapisanych materiałów",
@@ -172,13 +173,13 @@ export const translations = {
     'favorites.materialFallback': "Materiał",
     'favorites.labels.other': "Inne",
     'favorites.labels.guide': "Poradnik",
-
-
+ 
+ 
     'settings.title': 'Ustawienia',
     'settings.language': 'Język',
     'settings.chooseLanguage': 'Wybierz język',
-
-
+ 
+ 
     'settings.backup.title': 'Dane i kopie zapasowe',
     'settings.backup.export': 'Eksportuj Moje wyprawy',
     'settings.backup.exportDescription': 'Zapisz wyprawy i zdjęcia w pliku ZIP.',
@@ -186,7 +187,7 @@ export const translations = {
     'settings.backup.importDescription': 'Przywróć wyprawy z wcześniej zapisanej kopii.',
     'settings.backup.done': 'Gotowe',
     'settings.backup.understood': 'Rozumiem',
-
+ 
     'settings.backup.exportSuccess': 'Eksport zakończony',
     'settings.backup.importSuccess': 'Import zakończony',
     'settings.backup.exportError': 'Błąd eksportu',
@@ -206,7 +207,7 @@ export const translations = {
     'settings.backup.restoredPhotos': 'Przywrócone zdjęcia',
     'settings.backup.exportErrorFallback': 'Nie udało się utworzyć kopii zapasowej.',
     'settings.backup.importErrorFallback': 'Nie udało się przywrócić kopii zapasowej.',
-
+ 
     'fishingMethods.back': 'Cofnij',
     'fishingMethods.title': 'Techniki połowu',
     'fishingMethods.viewMethod': 'Zobacz metodę',
@@ -222,8 +223,8 @@ export const translations = {
     'fishingMethods.loadError': 'Nie udało się pobrać metod połowu.',
     'fishingMethods.retry': 'Spróbuj ponownie',
     'fishingMethods.empty': 'Brak dostępnych metod połowu.',
-
-
+ 
+ 
     'beginnerEssentials.protectedCatch.errorTitle': 'Nie udało się pobrać danych',
     'beginnerEssentials.protectedCatch.errorMessage': 'Nie udało się pobrać danych o rybach chronionych. Sprawdź połączenie z internetem i spróbuj ponownie.',
     'beginnerEssentials.ecoTips': 'Wędkarskie porady ekologiczne',
@@ -233,7 +234,7 @@ export const translations = {
     'beginnerEssentials.recipes': 'Przepisy na przynęty i zanęty',
     'beginnerEssentials.protectedCatch': 'Co zrobić, gdy złowisz gatunek chroniony',
     'beginnerEssentials.title': 'Niezbędnik początkującego',
-
+ 
     'packing.title': 'Moje listy',
     'packing.subtitle': 'Przygotuj wszystko na swoją wyprawę',
     'packing.create': 'Utwórz nową listę',
@@ -259,7 +260,7 @@ export const translations = {
     'packing.delete': 'Usuń',
     'packing.deleteItemTitle': 'Usuń rzecz',
     'packing.deleteItemConfirmation': 'Czy na pewno chcesz usunąć tę rzecz z listy?',
-
+ 
     'packing.loadingList': 'Ładowanie listy...',
     'packing.listNotFound': 'Nie znaleziono listy.',
     'packing.tripSubtitle': 'Przygotuj wszystko na swoją wyprawę',
@@ -285,10 +286,10 @@ export const translations = {
     'packing.saveItemError': 'Nie udało się zapisać rzeczy.',
     'packing.updateItemError': 'Nie udało się zaktualizować rzeczy.',
     'packing.deleteItemError': 'Nie udało się usunąć rzeczy.',
-
+ 
     'offlineBanner.noConnection': 'Brak połączenia z siecią',
     'offlineBanner.description': 'Aby w pełni korzystać z aplikacji i mieć najświeższe dane proszę połączyć się z siecią.',
-
+ 
     'weather.title': 'Pogoda',
     'weather.today': 'Dziś',
     'weather.tomorrow': 'Jutro',
@@ -330,8 +331,11 @@ export const translations = {
     'location.finding': 'Ustalanie lokalizacji...',
     'location.allow': 'Zezwól na lokalizację',
     'location.openSettings': 'Otwórz ustawienia',
+    'location.checking': 'Sprawdzanie uprawnień lokalizacji...',
+    'location.disabled': 'Dostęp do lokalizacji jest wyłączony. Włącz go w ustawieniach urządzenia, aby zobaczyć lokalną pogodę.',
+    'location.pleaseWait': 'Proszę czekać...',
   },
-
+ 
   en: {
     'common.loading': 'Loading...',
     'common.yes': 'yes',
@@ -339,6 +343,7 @@ export const translations = {
     'common.changeLanguage': 'Change language',
     'settings.darkMode': 'Dark mode',
     'common.back': 'Back',
+    'common.backToHome': 'Back to home',
     'common.description': 'Description',
     
     'tabs.home': 'Home',
@@ -348,7 +353,7 @@ export const translations = {
     'tabs.records': 'Records',
     'tabs.journal': 'Fishing Trips',
     'tabs.articles': 'Articles',
-
+ 
         
     'home.welcome': 'Welcome, user!',
     'home.button.begginerGuide': 'Beginner\'s Essentials',
@@ -361,15 +366,15 @@ export const translations = {
     'home.explore': 'Explore',
     'home.shortcuts': 'Shortcuts',
     
-
-
+ 
+ 
     'fishSearch.name': 'name',
     'fishSearch.environment': 'environment',
     'fishSearch.searchFish': 'search fish...',
     'fishSearch.fishNotFound': 'No fish found',
     'fishSearch.results': 'Fish guide',
     'fishSearch.filter.all': 'All',
-
+ 
     'fishDetails.back': 'back',
     'fishDetails.favorite': 'favorite fish',
     'fishDetails.noFishData': 'Could not load fish data',
@@ -429,7 +434,7 @@ export const translations = {
     'education.pdf.error': 'Could not load the document.',
     'education.video.defaultTitle': 'Video',
     'education.video.notFound': 'Could not find the video.',
-
+ 
     'journal.title': 'My Fishing Trips',
     'journal.trips': 'trips',
     'journal.items': 'fish',
@@ -491,7 +496,7 @@ export const translations = {
     'journal.weekdayFri': 'Fri',
     'journal.weekdaySat': 'Sat',
     'journal.weekdaySun': 'Sun',
-
+ 
     'favorites.syncError': 'Error syncing with server',
     'favorites.retry': "Tap to retry",
     'favorites.emptyTitle': "No saved materials",
@@ -507,12 +512,12 @@ export const translations = {
     'favorites.materialFallback': "Material",
     'favorites.labels.other': "Other",
     'favorites.labels.guide': "Guide",
-
-
+ 
+ 
     'settings.title': 'Settings',
     'settings.language': 'Language',
     'settings.chooseLanguage': 'Choose language',
-
+ 
     'settings.backup.title': 'Data and backups',
     'settings.backup.export': 'Export My Fishing Trips',
     'settings.backup.exportDescription': 'Save trips and photos in a ZIP file.',
@@ -520,7 +525,7 @@ export const translations = {
     'settings.backup.importDescription': 'Restore trips from a previously saved backup.',
     'settings.backup.done': 'Done',
     'settings.backup.understood': 'Understood',
-
+ 
     'settings.backup.exportSuccess': 'Export completed',
     'settings.backup.importSuccess': 'Import completed',
     'settings.backup.exportError': 'Export error',
@@ -540,7 +545,7 @@ export const translations = {
     'settings.backup.restoredPhotos': 'Restored photos',
     'settings.backup.exportErrorFallback': 'Could not create the backup.',
     'settings.backup.importErrorFallback': 'Could not restore the backup.',
-
+ 
     'fishingMethods.title': 'Fishing Techniques',
     'fishingMethods.back': 'Back',
     'fishingMethods.viewMethod': 'View method',
@@ -556,7 +561,7 @@ export const translations = {
     'fishingMethods.loadError': 'Failed to load fishing methods.',
     'fishingMethods.retry': 'Try again',
     'fishingMethods.empty': 'No fishing methods available.',
-
+ 
     'beginnerEssentials.protectedCatch.errorTitle': 'Failed to fetch data',
     'beginnerEssentials.protectedCatch.errorMessage': 'Failed to fetch protected fish data. Please check your internet connection and try again.',
     'beginnerEssentials.ecoTips': 'Eco-friendly fishing tips',
@@ -566,7 +571,7 @@ export const translations = {
     'beginnerEssentials.recipes': 'Bait and groundbait recipes',
     'beginnerEssentials.protectedCatch': 'What to do if you catch a protected species',
     'beginnerEssentials.title': "Beginner's essentials",
-
+ 
     'packing.title': 'My Lists',
     'packing.subtitle': 'Prepare everything for your fishing trip',
     'packing.create': 'Create a new list',
@@ -592,7 +597,7 @@ export const translations = {
     'packing.delete': 'Delete',
     'packing.deleteItemTitle': 'Delete item',
     'packing.deleteItemConfirmation': 'Are you sure you want to remove this item from the list?',
-
+ 
     'packing.loadingList': 'Loading list...',
     'packing.listNotFound': 'List not found.',
     'packing.tripSubtitle': 'Prepare everything for your fishing trip',
@@ -618,7 +623,7 @@ export const translations = {
     'packing.saveItemError': 'Failed to save the item.',
     'packing.updateItemError': 'Failed to update the item.',
     'packing.deleteItemError': 'Failed to delete the item.',
-
+ 
     'offlineBanner.noConnection': 'No internet connection',
     'offlineBanner.description': 'To use the app to its fullest and get the latest information, please connect to the internet.',
     
@@ -663,5 +668,9 @@ export const translations = {
     'location.finding': 'Finding your location...',
     'location.allow': 'Allow location',
     'location.openSettings': 'Open settings',
+    'location.checking': 'Checking location permission...',
+    'location.disabled': 'Location permission is disabled. Enable it in your device settings to see local weather.',
+    'location.pleaseWait': 'Please wait...',
   }
 } as const
+ 
