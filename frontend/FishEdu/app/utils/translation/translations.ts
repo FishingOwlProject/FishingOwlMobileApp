@@ -111,6 +111,7 @@ export const translations = {
     'education.quiz.retry': 'Rozwiąż ponownie',
     'education.pdf.defaultTitle': 'PDF',
     'education.pdf.downloading': 'Pobieranie dokumentu...',
+    'education.pdf.openExternal': 'Otwórz lub udostępnij PDF',
     'education.pdf.error': 'Nie udało się wczytać dokumentu.',
     'education.video.defaultTitle': 'Film',
     'education.video.notFound': 'Nie udało się znaleźć filmu.',
@@ -423,6 +424,7 @@ export const translations = {
     'education.pdf.defaultTitle': 'PDF',
     'education.pdf.downloading': 'Downloading document...',
     'education.pdf.error': 'Could not load the document.',
+    'education.pdf.openExternal': 'Open or share PDF',
     'education.video.defaultTitle': 'Video',
     'education.video.notFound': 'Could not find the video.',
 
