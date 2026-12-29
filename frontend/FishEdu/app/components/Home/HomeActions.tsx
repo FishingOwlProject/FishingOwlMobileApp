@@ -10,16 +10,9 @@ export default function HomeActions() {
   return (
     <View style={styles.buttonsContainer}>
       <HomeActionCard
-        prominent
-        icon="library"
-        label={getTranslation("home.button.begginerGuide", language)}
-        onPress={() => router.push("/beginnerEssentials/index")}
-      />
-
-      <HomeActionCard
         icon="leaf"
-        label={getTranslation("home.button.ecoTips", language)}
-        onPress={() => router.push("/ecoTips")}
+        label={getTranslation("home.button.waterEtiquette", language)}
+        onPress={() => router.push("/waterEtiquette")}
       />
 
       <HomeActionCard
@@ -29,9 +22,9 @@ export default function HomeActions() {
       />
 
       <HomeActionCard
-        icon="receipt"
-        label={getTranslation("home.button.recipes", language)}
-        onPress={() => router.push("/recipe/search")}
+        icon="newspaper"
+        label={getTranslation("tabs.articles", language)}
+        onPress={() => router.push("/(tabs)/articles")}
       />
 
       <HomeActionCard

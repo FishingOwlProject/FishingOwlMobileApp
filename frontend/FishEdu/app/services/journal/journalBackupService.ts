@@ -14,7 +14,7 @@ import { Platform } from "react-native";
 
 import { getJournalDatabase } from "./journalDatabase";
 
-const BACKUP_FORMAT = "fishedu-journal-backup";
+const BACKUP_FORMAT = "fishingowl-journal-backup";
 const BACKUP_VERSION = 1;
 const MANIFEST_FILE = "journal-backup.json";
 
@@ -294,7 +294,7 @@ function isPickerCancelled(error: unknown): boolean {
 
 
 export async function exportJournalBackup() {
-  const fileName = `fishedu-dziennik-${createFileStamp()}.zip`;
+  const fileName = `fishingowl-dziennik-${createFileStamp()}.zip`;
 
 
   if (Platform.OS === "android") {
@@ -425,7 +425,7 @@ function parseBackupManifest(value: unknown): BackupManifest {
     !Array.isArray(raw.entries)
   ) {
     throw new Error(
-      "Plik nie jest obsługiwaną kopią zapasową FishEdu."
+      "Plik nie jest obsługiwaną kopią zapasową FishingOwl."
     );
   }
 
@@ -586,7 +586,7 @@ async function createSafetyBackup(): Promise<string | null> {
   const archive = await buildJournalArchive(true);
 
   const fileName =
-    `fishedu-before-import-${createFileStamp()}.zip`;
+    `fishingowl-before-import-${createFileStamp()}.zip`;
 
   const backupDirectory = new Directory(
     Paths.document,
@@ -628,7 +628,7 @@ export async function importJournalBackup():
   }
 
   const temporaryZipUri =
-    `${cacheDirectory}fishedu-import-${Date.now()}.zip`;
+    `${cacheDirectory}fishingowl-import-${Date.now()}.zip`;
 
   let zipBase64: string;
 

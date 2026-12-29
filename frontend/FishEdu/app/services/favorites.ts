@@ -51,7 +51,7 @@ export function subscribeFavorites(listener: () => void) {
 }
 
 function detailsKey(language: string) {
-  return `@fishedu/favorites/details:v1:${language}`;
+  return `@fishingowl/favorites/details:v1:${language}`;
 }
 
 async function getDetailsCache(
@@ -234,11 +234,6 @@ async function fetchMissingEducationMaterials(
 
         return response as EducationMaterial;
       } catch (error) {
-        console.warn(
-          `[Favorites] Nie udało się pobrać materiału ${id}:`,
-          error
-        );
-
         return null;
       }
     })

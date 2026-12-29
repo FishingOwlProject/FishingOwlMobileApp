@@ -24,22 +24,22 @@ export default function Index() {
 
   return (
     <Container>
-      <View>
-        <View style={styles.header}>
-          <Text style={styles.heading}>
-            {getTranslation("home.welcome", language)}
-          </Text>
-        </View>
-      
-      <LocationGate>
-        {(coords) => <WeatherCardMain {...coords} />}
-      </LocationGate>
-      
-      </View>
       <ScrollView
         contentContainerStyle={styles.page}
         showsVerticalScrollIndicator={false}
       >
+        <View>
+          <View style={styles.header}>
+            <Text style={styles.heading}>
+              {getTranslation("home.welcome", language)}
+            </Text>
+          </View>
+          
+          <LocationGate>
+            {(coords) => <WeatherCardMain {...coords} />}
+          </LocationGate>
+        </View>
+        
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>
             {getTranslation("home.explore", language)}
@@ -55,10 +55,10 @@ export default function Index() {
               />
 
               <Tile
-                icon="receipt"
+                icon="newspaper"
                 color={colors.primary}
-                title={getTranslation("home.button.recipes", language)}
-                onPress={() => router.push("/recipe/search")}
+                title={getTranslation("tabs.articles", language)}
+                onPress={() => router.push("/(tabs)/articles")}
               />
             </ButtonRow>
 
@@ -71,10 +71,10 @@ export default function Index() {
               />
 
               <Tile
-                icon="leaf"
+                icon="water"
                 color={colors.secondary}
-                title={getTranslation("home.button.ecoTips", language)}
-                onPress={() => router.push("/ecoTips")}
+                title={getTranslation("home.button.waterEtiquette", language)}
+                onPress={() => router.push("/waterEtiquette")}
               />
             </ButtonRow>
           </View>
@@ -179,13 +179,14 @@ const createStyles = (colors: AppColors) =>
   StyleSheet.create({
     page: {
       flexGrow: 1,
-      paddingBottom: 28,
+      paddingBottom: 80,
       gap: 24,
       marginTop: 32
     },
 
     header: {
-      marginBottom: 24,
+      marginBlock: 8,
+      paddingBlock: 24
     },
 
     heading: {

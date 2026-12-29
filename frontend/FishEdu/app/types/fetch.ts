@@ -4,5 +4,5 @@ export type FetchQueryArguments = {
   localStorageId: string
   endpoint: string
   language: LanguageCode
-  apiLanguage: string | null
+  apiLanguage?: string | null
 }

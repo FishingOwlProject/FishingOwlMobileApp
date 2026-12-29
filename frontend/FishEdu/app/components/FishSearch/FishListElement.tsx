@@ -1,114 +1,202 @@
-import { FishGetResponse } from "@/app/api/fish"
-import { AppColors } from "@/app/constants/theme"
-import { useTheme } from "@/app/hooks/useTheme/useTheme"
-import { getBaseURL } from "@/app/utils/getBaseURL"
-import { router } from "expo-router"
-import { Image, Pressable, StyleSheet, Text, View } from "react-native"
+
+import { FishGetResponse } from "@/app/api/fish";
+import { AppColors } from "@/app/constants/theme";
+import { useTheme } from "@/app/hooks/useTheme/useTheme";
+import { getBaseURL } from "@/app/utils/getBaseURL";
+import { router } from "expo-router";
+import { Pressable, StyleSheet, Text, View } from "react-native"
+import { Image } from "expo-image"
+import { useTranslation } from "@/app/hooks/useTranslation/useTranslation";
 
 type LocalProps = {
-  fish: FishGetResponse
-  imageUrl?: string
-  name: string
-}
+  fish: FishGetResponse;
+  imageUrl?: string;
+  name: string;
+};
 
 export default function FishListElement({
   fish,
   name,
   imageUrl,
 }: LocalProps) {
-  const { colors } = useTheme()
-  const styles = createStyles(colors)
+  const { t } = useTranslation()
+
+  const { colors } = useTheme();
+  const styles = createStyles(colors);
 
   const handlePress = () => {
-    const fishDetailsHref = {
+    router.push({
       pathname: "/fish/[id]",
       params: {
         id: String(fish.id),
         fish: JSON.stringify(fish),
       },
-    } as unknown as Parameters<typeof router.push>[0]
-
-    router.push(fishDetailsHref)
-  }
+    });
+  };
 
   return (
     <Pressable
       onPress={handlePress}
       style={({ pressed }) => [
-        styles.container,
-        pressed && styles.containerPressed,
+        styles.card,
+        pressed && styles.cardPressed,
       ]}
     >
       <Image
-        source={
-            { uri: getBaseURL() + imageUrl }
-        }
+        source={{
+          uri: imageUrl
+            ? getBaseURL() + imageUrl
+            : undefined,
+        }}
         style={styles.image}
+        contentFit="cover"
+        contentPosition="left center"
       />
 
-      <View style={styles.textContainer}>
-        <View style={styles.nameContainer}>
+      <View style={styles.content}>
+        <View style={styles.titleContainer}>
           <Text numberOfLines={1} style={styles.name}>
             {name}
           </Text>
+
+          <Text numberOfLines={1} style={styles.latinName}>
+            {fish.latinName}
+          </Text>
+        </View>
+
+        <Text numberOfLines={1} style={styles.family}>
+          {fish.family}
+        </Text>
+
+        <View style={styles.bottomRow}>
+          <View
+            style={[
+              styles.statusBadge,
+              fish.isInvasive
+                ? styles.invasiveBadge
+                : styles.nativeBadge,
+            ]}
+          >
+            <Text
+              style={[
+                styles.statusText,
+                fish.isInvasive
+                  ? styles.invasiveText
+                  : styles.nativeText,
+              ]}
+            >
+              {fish.isInvasive ? t('fishDetails.invasive') : t('fishDetails.native')}
+            </Text>
+          </View>
+
+          <View style={styles.arrow}>
+            <Text style={styles.arrowText}>›</Text>
+          </View>
         </View>
       </View>
     </Pressable>
-  )
+  );
 }
 
-const createStyles = (colors: AppColors) => StyleSheet.create({
-  container: {
-    width: "100%",
-    minHeight: 96,
-    flexDirection: "row",
-    alignItems: "center",
-    backgroundColor: colors.background.card,
-    borderColor: colors.border.card,
-    borderRadius: 8,
-    borderWidth: 1,
-    overflow: "hidden",
-    padding: 7,
-    gap: 14,
-
-    shadowColor: colors.text.main,
-    shadowOffset: {
-      width: 0,
-      height: 2,
+const createStyles = (colors: AppColors) =>
+  StyleSheet.create({
+    card: {
+      flexDirection: "row",
+      alignItems: "center",
+      minHeight: 116,
+      padding: 9,
+      gap: 13,
+      backgroundColor: colors.background.card,
+      borderRadius: 14,
+      borderWidth: 1,
+      borderColor: colors.border.card,
+      overflow: "hidden",
     },
-    shadowOpacity: 0.04,
-    shadowRadius: 4,
-    elevation: 1,
-  },
 
-  containerPressed: {
-    opacity: 0.75,
-    transform: [{ scale: 0.99 }],
-  },
+    cardPressed: {
+      opacity: 0.75,
+      transform: [{ scale: 0.99 }],
+    },
 
-  image: {
-    width: 110,
-    height: 82,
-    borderRadius: 6,
-    resizeMode: "cover",
-  },
+    image: {
+      width: 110,
+      height: 98,
+      borderRadius: 10,
+      backgroundColor: colors.background.secondarySoft,
+    },
 
-  textContainer: {
-    flex: 1,
-    alignSelf: "stretch",
-    minHeight: 82,
-    paddingRight: 4,
-  },
+    content: {
+      flex: 1,
+      justifyContent: "center",
+      gap: 5,
+      minWidth: 0,
+    },
 
-  nameContainer: {
-    flex: 1,
-    justifyContent: "center",
-  },
+    titleContainer: {
+      gap: 1,
+    },
 
-  name: {
-    color: colors.text.main,
-    fontSize: 21,
-    fontWeight: "700",
-    lineHeight: 26,
-  },
-})
+    name: {
+      color: colors.text.main,
+      fontSize: 20,
+      fontWeight: "700",
+    },
+
+    latinName: {
+      color: colors.text.muted,
+      fontSize: 12,
+      fontStyle: "italic",
+    },
+
+    family: {
+      color: colors.text.muted,
+      fontSize: 13,
+    },
+
+    bottomRow: {
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-between",
+      marginTop: 3,
+    },
+
+    statusBadge: {
+      paddingHorizontal: 9,
+      paddingVertical: 5,
+      borderRadius: 20,
+    },
+
+    nativeBadge: {
+      backgroundColor: colors.background.secondarySoft,
+    },
+
+    invasiveBadge: {
+      backgroundColor: colors.background.dangerSoft,
+    },
+
+    statusText: {
+      fontSize: 10,
+      fontWeight: "600",
+    },
+
+    nativeText: {
+      color: colors.secondary,
+    },
+
+    invasiveText: {
+      color: colors.danger,
+    },
+
+    arrow: {
+      width: 25,
+      height: 25,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+
+    arrowText: {
+      color: colors.text.muted,
+      fontSize: 27,
+      lineHeight: 27,
+    },
+  });

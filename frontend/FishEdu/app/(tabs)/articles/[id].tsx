@@ -1,3 +1,4 @@
+
 import { router, useLocalSearchParams } from "expo-router";
 import {
   ActivityIndicator,
@@ -14,16 +15,25 @@ import { useLanguage } from "@/app/hooks/useLanguage/useLanguage";
 import { useTheme } from "@/app/hooks/useTheme/useTheme";
 
 import ArticleContent from "@/app/components/Article/ArticleContent";
+import ArticleSpeechPlayer from "@/app/components/Article/ArticleSpeechPlayer";
+
 import { useFetchArticleById } from "@/app/hooks/useFetchArticles/useFetchArticleById";
+
+import { extractArticleText } from "@/app/utils/articles/extractArticleText";
 
 export default function ArticleDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const numberId = Number(id)
-  
+  const numberId = Number(id);
+
   const { languageCode } = useLanguage();
   const { colors } = useTheme();
 
-  const { article, loading, error, refetch } = useFetchArticleById(numberId)
+  const { article, loading, error, refetch } =
+    useFetchArticleById(numberId);
+
+  const articleText = article
+    ? extractArticleText(article.content.content ?? [])
+    : "";
 
   if (loading && !article) {
     return (
@@ -40,7 +50,7 @@ export default function ArticleDetail() {
       <Container>
         <BackButton
           label={languageCode === "pl" ? "Wróć" : "Back"}
-          onPress={() => router.push('/(tabs)/articles/index')}
+          onPress={() => router.push("/(tabs)/articles/index")}
           variant="text"
         />
 
@@ -67,7 +77,7 @@ export default function ArticleDetail() {
       <Container>
         <BackButton
           label={languageCode === "pl" ? "Wróć" : "Back"}
-          onPress={() => router.push('/(tabs)/articles/index')}
+          onPress={() => router.push("/(tabs)/articles/index")}
           variant="text"
         />
 
@@ -86,7 +96,7 @@ export default function ArticleDetail() {
     <Container>
       <BackButton
         label={languageCode === "pl" ? "Wróć" : "Back"}
-        onPress={() => router.push('/(tabs)/articles')}
+        onPress={() => router.push("/(tabs)/articles")}
         variant="text"
       />
 
@@ -129,6 +139,11 @@ export default function ArticleDetail() {
             ))}
           </View>
         )}
+
+        <ArticleSpeechPlayer
+          articleText={articleText}
+          languageCode={languageCode}
+        />
 
         <View style={styles.articleBody}>
           <ArticleContent content={article.content.content ?? []} />

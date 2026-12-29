@@ -1,4 +1,3 @@
-
 import { fetchData } from "@/app/services/api";
 import {
   createCache,
@@ -15,6 +14,7 @@ import { getBaseApiUrl } from "@/app/utils/getBaseApiUrl";
 
 import { useNetworkState } from "expo-network";
 import { useFocusEffect } from "expo-router";
+import { version } from "jszip";
 import { useCallback, useRef, useState } from "react";
 
 export function useFetchQuery<T>({
@@ -64,6 +64,8 @@ export function useFetchQuery<T>({
                   ? cachedEntry.value
                   : []
               );
+
+              console.info('Fetched from cache')
             }
 
             return;
@@ -71,16 +73,25 @@ export function useFetchQuery<T>({
 
 
           const shouldForceFetch = forceFetchRef.current;
+
+          if (!isConnected) {
+            if (isActive) {
+              setData(
+                cacheValid && cachedEntry
+                  ? cachedEntry.value
+                  : []
+              );
+            }
+
+            return;
+          }
+
           forceFetchRef.current = false;
 
-          if (
-            !shouldForceFetch &&
-            cacheValid &&
-            cachedEntry
-          ) {
-
+          if (cacheValid && cachedEntry && !shouldForceFetch) {
             if (isActive) {
               setData(cachedEntry.value);
+              console.info("[useFetchQuery] Fetched from cache");
             }
 
             return;
@@ -133,6 +144,7 @@ export function useFetchQuery<T>({
       localStorageId,
       language,
       isConnected,
+      version
     ])
   );
 

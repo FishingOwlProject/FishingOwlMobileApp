@@ -8,6 +8,8 @@ import {
 } from "react-native";
 
 import Container from "@/app/components/ui/Container";
+import BackButton from "@/app/components/ui/BackButton";
+import { getTranslation } from "@/app/utils/translation/getTranslation";
 
 import ArticleCard from "@/app/components/Article/ArticleCard";
 import { useFetchArticles } from "@/app/hooks/useFetchArticles/useFetchArticles";
@@ -24,8 +26,16 @@ export default function ArticlesHome() {
 
   return (
     <Container>
+      <View style={styles.backButtonContainer}>
+        <BackButton
+          variant="text"
+          label={getTranslation("common.back", languageCode)}
+          onPress={() => router.replace("/(tabs)")}
+        />
+      </View>
+
       <Text style={[styles.pageTitle, { color: colors.text.main }]}>
-        {languageCode === "pl" ? "Artykuły" : "Articles"}
+        {getTranslation("tabs.articles", languageCode)}
       </Text>
 
       {loading && data.length === 0 ? (
@@ -79,6 +89,9 @@ export default function ArticlesHome() {
 }
 
 const styles = StyleSheet.create({
+  backButtonContainer: {
+    marginBottom: 20,
+  },
   pageTitle: {
     fontSize: 28,
     fontWeight: "700",

@@ -87,6 +87,7 @@ export default function TabsLayout() {
         <Tabs.Screen
         name="articles/index"
         options={{
+        headerShown: false,
           title: getTranslation('tabs.articles', languageCode),
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="newspaper-outline" size={size} color={color} />
@@ -110,30 +111,6 @@ export default function TabsLayout() {
         />
 
         <Tabs.Screen
-          name="beginnerEssentials/index"
-          options={{
-            href: null,
-            headerShown: false,
-          }}
-        />
-
-        <Tabs.Screen
-          name="beginnerEssentials/[slug]"
-          options={{
-            href: null,
-            headerShown: false,
-          }}
-        />
-
-        <Tabs.Screen
-          name="beginnerEssentials/protectedCatch"
-          options={{
-            href: null,
-            headerShown: false,
-          }}
-        />
-
-        <Tabs.Screen
           name="favorite/favorites"
           options={{
             href: null,
@@ -142,15 +119,7 @@ export default function TabsLayout() {
         />
 
         <Tabs.Screen
-          name="ecoTips"
-          options={{
-            href: null,
-            headerShown: false,
-          }}
-        />
-
-        <Tabs.Screen
-          name="recipe"
+          name="waterEtiquette"
           options={{
             href: null,
             headerShown: false,

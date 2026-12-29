@@ -38,8 +38,6 @@ export const getCurrentLocation = async (): Promise<Coords> => {
 
   const coords = mapLocation(location);
 
-  console.log("CURRENT GPS LOCATION:", coords);
-
   return coords;
 };
 
@@ -54,8 +52,6 @@ export const watchLocation = (
     },
     (location) => {
       const coords = mapLocation(location);
-
-      console.log("GPS UPDATE:", coords);
 
       onChange(coords);
     }

@@ -1,7 +1,7 @@
 
 import * as SQLite from 'expo-sqlite';
 
-const DATABASE_NAME = 'fishedu-journal.db';
+const DATABASE_NAME = 'fishingowl-journal.db';
 
 let databasePromise: Promise<SQLite.SQLiteDatabase> | null = null;
 

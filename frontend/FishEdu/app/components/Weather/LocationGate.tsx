@@ -17,8 +17,6 @@ export default function LocationGate({
   const { status, coords, timedOut, requestPermission, retry } =
     useUserLocation();
 
-  console.warn(coords)
-
   if (status === "granted" && coords) return <>{children(coords)}</>;
 
   const needsPermission = status === "undetermined" || status === "denied";

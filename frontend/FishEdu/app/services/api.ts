@@ -12,10 +12,8 @@ export async function fetchData<T>(
     ? `${endpoint}${separator}${languageQuery}`
     : endpoint
   
-  console.log(url)
-
   const response = await fetch(url, {
-    signal: AbortSignal.timeout(2000)
+    signal: AbortSignal.timeout(5000)
   })
 
   if (!response.ok) {
@@ -27,7 +25,7 @@ export async function fetchData<T>(
 
 export async function fetchDataSingle<T>(
   endpoint: string,
-  language: string | null
+  language?: string | null 
 ): Promise<T> {
   const separator = endpoint.includes("?") ? "&" : "?"
 
@@ -39,8 +37,6 @@ export async function fetchDataSingle<T>(
     ? `${endpoint}${separator}${languageQuery}`
     : endpoint
   
-  console.log(url)
-
   const response = await fetch(url, {
     signal: AbortSignal.timeout(5000)
   })

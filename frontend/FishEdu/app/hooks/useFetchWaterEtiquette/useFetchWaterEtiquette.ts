@@ -1,13 +1,13 @@
-import { EcoTipsGetResponse } from "@/app/api/ecoTips"
+import { WaterEtiquetteResponse } from "@/app/api/waterEtiquette"
 import { useFetchQuery } from "../useFetchQuery/useFetchQuery"
 import { useLanguage } from "../useLanguage/useLanguage"
 
-export const useFetchEcoTips = () => {
+export const useFetchWaterEtiquette = () => {
   const { language } = useLanguage()
 
-  const { data } = useFetchQuery<EcoTipsGetResponse>({
+  const { data } = useFetchQuery<WaterEtiquetteResponse>({
     endpoint: "ecoTips",
-    localStorageId: "ecoTips",
+    localStorageId: "waterEqiguette",
     language,
   })
 

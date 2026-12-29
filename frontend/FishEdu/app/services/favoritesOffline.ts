@@ -7,7 +7,7 @@ export type OfflineFavorites = {
   material_ids: number[];
 };
 
-const STORAGE_KEY = "@fishedu/favorites/offline-v1";
+const STORAGE_KEY = "@fishingowl/favorites/offline-v1";
 
 const emptyFavorites = (): OfflineFavorites => ({
   fish_ids: [],

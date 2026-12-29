@@ -43,6 +43,3 @@ app-example
 /ios
 /android
 
-# IP API
-frontend/FishEdu/app/utils/getBaseApiUrl.ts
-

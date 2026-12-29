@@ -39,7 +39,9 @@ export default function PackingListDetailsScreen() {
   const {
     list,
     loading,
+    previousItems,
     addItem,
+    addItems,
     editItem,
     togglePacked,
     deleteItem,
@@ -66,17 +68,23 @@ export default function PackingListDetailsScreen() {
     setEditingItem(null);
   };
 
-  const handleSaveItem = async (name: string, quantity: number) => {
+  const handleSaveItem = async (
+    items: { name: string; quantity: number }[]
+    ) => {
     const success = editingItem
-      ? await editItem(editingItem.id, name, quantity)
-      : await addItem(name, quantity);
+        ? await editItem(
+            editingItem.id,
+            items[0].name,
+            items[0].quantity
+        )
+        : await addItems(items);
 
     if (!success) {
-      Alert.alert(
+        Alert.alert(
         getTranslation("packing.error", languageCode),
         getTranslation("packing.saveItemError", languageCode)
-      );
-      return;
+        );
+        return;
     }
 
     closeItemModal();
@@ -221,6 +229,8 @@ export default function PackingListDetailsScreen() {
         editingItemId={editingItem?.id ?? null}
         initialName={editingItem?.name ?? ""}
         initialQuantity={editingItem?.quantity ?? 1}
+        previousItems={previousItems}
+        currentItemNames={list.items.map((item) => item.name)}
         onClose={closeItemModal}
         onSave={handleSaveItem}
       />

@@ -1,30 +1,24 @@
 import { StyleSheet, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { router, useLocalSearchParams } from "expo-router";
+import { router } from "expo-router";
 
 import BackButton from "@/app/components/ui/BackButton";
 import Container from "@/app/components/ui/Container";
-import EcoTipsList from "@/app/components/EcoTips/EcoTipsList";
 import { AppColors } from "@/app/constants/theme";
 import { useTheme } from "@/app/hooks/useTheme/useTheme";
-import { useFetchEcoTips } from "@/app/hooks/useFetchEcoTips/useFetchEcoTips";
+import { useFetchWaterEtiquette } from "@/app/hooks/useFetchWaterEtiquette/useFetchWaterEtiquette";
 import { useLanguage } from "@/app/hooks/useLanguage/useLanguage";
 import { getTranslation } from "@/app/utils/translation/getTranslation";
+import WaterEtiquetteList from "../components/WaterEtiquette/WaterEtiquetteList";
 
-export default function EcoTips() {
-  const { data: ecoTips } = useFetchEcoTips();
+export default function WaterEtiquette() {
+  const { data: waterEtiquette } = useFetchWaterEtiquette();
   const { colors } = useTheme();
   const { language } = useLanguage();
   const styles = createStyles(colors);
 
-  const { from } = useLocalSearchParams<{ from?: string }>();
-
   const handleBack = () => {
-    if (from === "beginnerEssentials") {
-      router.replace("/(tabs)/beginnerEssentials");
-    } else {
-      router.replace("/(tabs)");
-    }
+    router.replace('/')
   };
 
   return (
@@ -41,18 +35,18 @@ export default function EcoTips() {
         <View style={styles.headingRow}>
           <View style={styles.headingIcon}>
             <Ionicons
-              name="leaf-outline"
+              name="water-outline"
               size={27}
               color={colors.primary}
             />
           </View>
 
           <Text style={styles.heading}>
-            {getTranslation("ecoTips.heading", language)}
+            {getTranslation("waterEtiquette.heading", language)}
           </Text>
         </View>
 
-        <EcoTipsList tips={ecoTips ?? []} />
+        <WaterEtiquetteList tips={waterEtiquette ?? []} />
       </View>
     </Container>
   );

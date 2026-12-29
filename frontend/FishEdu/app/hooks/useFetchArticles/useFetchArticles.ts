@@ -4,8 +4,7 @@ import { useLanguage } from "../useLanguage/useLanguage";
 
 export const useFetchArticles = () => {
   const { language } = useLanguage()
-  const endpoint = `articles?publicationStatus=published` 
-  
+  const endpoint = `articles?publicationStatus=published`   
   const { data, loading, error, refetch } =
     useFetchQuery<Article>({
       endpoint: endpoint,

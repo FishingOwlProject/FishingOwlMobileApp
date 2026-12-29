@@ -1,3 +1,4 @@
+
 import { fetchDataSingle } from "@/app/services/api";
 import {
   createCache,
@@ -55,29 +56,51 @@ export function useFetchQuerySingle<T>({
           const cachedEntry: CacheEntry<T> | undefined =
             getCacheEntry(cache, localStorageId, language);
 
-          const cachedValue: T | undefined = isCacheValid<T>(cachedEntry)
-            ? cachedEntry?.value?.[0]
-            : undefined;
+          const cacheValid = isCacheValid<T>(cachedEntry);
 
+          const cachedValue: T | undefined =
+            cacheValid && cachedEntry
+              ? cachedEntry.value?.[0]
+              : undefined;
+
+          // Offline: use cache if available.
           if (isConnected === false) {
-            if (isActive) setData(cachedValue ?? null);
+            if (isActive) {
+              setData(cachedValue ?? null);
+            }
+
             return;
           }
 
           const shouldForceFetch = forceFetchRef.current;
           forceFetchRef.current = false;
 
-          if (!shouldForceFetch && cachedValue !== undefined) {
-            if (isActive) setData(cachedValue);
+          // Online: use valid cache unless forced to refresh.
+          if (
+            !shouldForceFetch &&
+            cachedValue !== undefined
+          ) {
+            if (isActive) {
+              setData(cachedValue);
+              console.info("[useFetchQuerySingle] Fetched from cache");
+            }
+
             return;
           }
 
           const url = `${getBaseApiUrl()}/${endpoint}`;
-          const apiData = await fetchDataSingle<T>(url, apiLanguage);
+
+          const apiData = await fetchDataSingle<T>(
+            url,
+            apiLanguage
+          );
 
           if (!isActive) return;
 
-          console.info("[useFetchQuery] API request successful:", apiData);
+          console.info(
+            "[useFetchQuerySingle] API request successful:",
+            apiData
+          );
 
           setData(apiData);
 
@@ -89,17 +112,28 @@ export function useFetchQuerySingle<T>({
           );
 
           await saveCache(newCache);
+
+          console.info(
+            "[useFetchQuerySingle] Cache successfully updated"
+          );
+
         } catch (err) {
           if (isActive) {
-            console.error("[useFetchQuery] Data loading failed:", err);
+            console.error(
+              "[useFetchQuerySingle] Data loading failed:",
+              err
+            );
+
             setError(err as Error);
           }
         } finally {
-          if (isActive) setLoading(false);
+          if (isActive) {
+            setLoading(false);
+          }
         }
       }
 
-      loadData();
+      void loadData();
 
       return () => {
         isActive = false;
@@ -109,7 +143,8 @@ export function useFetchQuerySingle<T>({
       localStorageId,
       language,
       isConnected,
-      apiLanguage
+      apiLanguage,
+      requestVersion,
     ])
   );
 

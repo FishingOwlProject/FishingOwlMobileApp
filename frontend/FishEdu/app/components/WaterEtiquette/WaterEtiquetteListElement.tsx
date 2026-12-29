@@ -1,16 +1,16 @@
 
-import { EcoTipsGetResponse } from "@/app/api/ecoTips"
+import { WaterEtiquetteResponse } from "@/app/api/waterEtiquette"
 import { AppColors } from "@/app/constants/theme"
 import { useTheme } from "@/app/hooks/useTheme/useTheme"
 import { StyleSheet, Text, View } from "react-native"
 
 type LocalProps = {
-  ecoTip: EcoTipsGetResponse
+  waterEtiquette: WaterEtiquetteResponse
   number: number
 }
 
-export default function EcoTipsListElement({
-  ecoTip,
+export default function WaterEtiquetteListElement({
+  waterEtiquette: waterEtiquette,
   number,
 }: LocalProps) {
   const { colors } = useTheme()
@@ -26,12 +26,12 @@ export default function EcoTipsListElement({
         </View>
 
         <Text style={styles.title}>
-          {ecoTip.title}
+          {waterEtiquette.title}
         </Text>
       </View>
 
       <View style={styles.descriptionContainer}>
-        {ecoTip.description?.split("\n").map((line, index) =>
+        {waterEtiquette.description?.split("\n").map((line, index) =>
           line.trim() ? (
             <Text
               key={index}

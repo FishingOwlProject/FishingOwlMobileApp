@@ -10,7 +10,6 @@ import {
 } from "react-native";
 
 import { router, useLocalSearchParams } from "expo-router";
-import Ionicons from "@expo/vector-icons/Ionicons";
 
 import BackButton from "@/app/components/ui/BackButton";
 
@@ -18,9 +17,6 @@ import { useFetchFishingMethodDetails } from "@/app/hooks/useFetchFishingMethodD
 import { useTheme } from "@/app/hooks/useTheme/useTheme";
 import { useLanguage } from "@/app/hooks/useLanguage/useLanguage";
 
-import type {
-  FishingRigApiResponse,
-} from "@/app/types/fishingMethods";
 
 import { getTranslation } from "@/app/utils/translation/getTranslation";
 
@@ -50,17 +46,12 @@ export default function FishingMethodDetailsScreen() {
   const [selectedTechniqueId, setSelectedTechniqueId] =
     useState<number | null>(null);
 
-  const [expandedSetupIds, setExpandedSetupIds] =
-    useState<number[]>([]);
-
   useEffect(() => {
     if (!method) return;
 
     setSelectedTechniqueId(
       method.techniques[0]?.id ?? null
     );
-
-    setExpandedSetupIds([]);
   }, [method?.id]);
 
   const techniques = method?.techniques ?? [];
@@ -72,82 +63,6 @@ export default function FishingMethodDetailsScreen() {
         (technique) => technique.id === selectedTechniqueId
       ) ?? techniques[0]
     : undefined;
-
-  const rigs: FishingRigApiResponse[] = hasTechniques
-    ? selectedTechnique?.rigs ?? []
-    : method?.rigs ?? [];
-
-  const toggleSetup = (setupId: number) => {
-    setExpandedSetupIds((previous) =>
-      previous.includes(setupId)
-        ? previous.filter((id) => id !== setupId)
-        : [...previous, setupId]
-    );
-  };
-
-  const renderSetup = (rig: FishingRigApiResponse) => {
-    const isExpanded = expandedSetupIds.includes(rig.id);
-
-    return (
-      <View
-        key={rig.id}
-        style={[
-          styles.setupCard,
-          {
-            backgroundColor: colors.background.card,
-            borderColor: colors.border.card,
-          },
-        ]}
-      >
-        <Pressable
-          onPress={() => toggleSetup(rig.id)}
-          style={styles.setupHeader}
-        >
-          <View style={styles.setupHeaderContent}>
-            <Text
-              style={[
-                styles.setupName,
-                { color: colors.text.main },
-              ]}
-            >
-              {rig.title}
-            </Text>
-          </View>
-
-          <View
-            style={[
-              styles.expandButton,
-              { backgroundColor: colors.background.primarySoft },
-            ]}
-          >
-            <Ionicons
-              name={isExpanded ? "chevron-up" : "chevron-down"}
-              size={20}
-              color={colors.primary}
-            />
-          </View>
-        </Pressable>
-
-        {isExpanded && (
-          <View
-            style={[
-              styles.setupContent,
-              { borderTopColor: colors.border.subtle },
-            ]}
-          >
-            <Text
-              style={[
-                styles.rigContent,
-                { color: colors.text.muted },
-              ]}
-            >
-              {rig.content}
-            </Text>
-          </View>
-        )}
-      </View>
-    );
-  };
 
   return (
     <View
@@ -261,7 +176,6 @@ export default function FishingMethodDetailsScreen() {
                       key={technique.id}
                       onPress={() => {
                         setSelectedTechniqueId(technique.id);
-                        setExpandedSetupIds([]);
                       }}
                       style={[
                         styles.tab,
@@ -302,36 +216,6 @@ export default function FishingMethodDetailsScreen() {
               ) : null}
             </View>
           )}
-
-          <View style={styles.section}>
-            <Text
-              style={[
-                styles.sectionTitle,
-                { color: colors.text.main },
-              ]}
-            >
-              {getTranslation(
-                "fishingMethods.setups",
-                languageCode
-              )}
-            </Text>
-
-            {rigs.length > 0 ? (
-              rigs.map(renderSetup)
-            ) : (
-              <Text
-                style={[
-                  styles.emptyText,
-                  { color: colors.text.muted },
-                ]}
-              >
-                {getTranslation(
-                  "fishingMethods.emptySetups",
-                  languageCode
-                )}
-              </Text>
-            )}
-          </View>
         </ScrollView>
       )}
     </View>
@@ -387,11 +271,6 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     paddingTop: 14,
   },
-  sectionTitle: {
-    fontSize: 20,
-    fontWeight: "700",
-    marginBottom: 14,
-  },
   tabsContainer: {
     flexDirection: "row",
     justifyContent: "flex-start",
@@ -413,43 +292,5 @@ const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 21,
     marginTop: 8,
-  },
-  setupCard: {
-    borderWidth: 1,
-    borderRadius: 14,
-    marginBottom: 12,
-    overflow: "hidden",
-  },
-  setupHeader: {
-    flexDirection: "row",
-    alignItems: "center",
-    padding: 16,
-  },
-  setupHeaderContent: {
-    flex: 1,
-    paddingRight: 12,
-  },
-  setupName: {
-    fontSize: 16,
-    fontWeight: "700",
-  },
-  expandButton: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  setupContent: {
-    borderTopWidth: 1,
-    padding: 16,
-  },
-  rigContent: {
-    fontSize: 14,
-    lineHeight: 22,
-  },
-  emptyText: {
-    fontSize: 14,
-    lineHeight: 21,
   },
 });

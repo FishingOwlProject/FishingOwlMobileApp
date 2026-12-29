@@ -1,21 +1,21 @@
 
-import { EcoTipsGetResponse } from "@/app/api/ecoTips"
+import { WaterEtiquetteResponse } from "@/app/api/waterEtiquette"
 import { FlatList, StyleSheet } from "react-native"
-import EcoTipsListElement from "./EcoTipsListElement"
+import WaterEtiquetteListElement from "./WaterEtiquetteListElement"
 
 type LocalProps = {
-  tips: EcoTipsGetResponse[]
+  tips: WaterEtiquetteResponse[]
 }
 
-export default function EcoTipsList({ tips }: LocalProps) {
+export default function WaterEtiquetteList({ tips }: LocalProps) {
   return (
     <FlatList
       style={styles.list}
       contentContainerStyle={styles.content}
       data={tips}
       renderItem={({ item, index }) => (
-        <EcoTipsListElement
-          ecoTip={item}
+        <WaterEtiquetteListElement
+          waterEtiquette={item}
           number={index + 1}
         />
       )}

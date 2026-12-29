@@ -132,13 +132,10 @@ function useLocationSubscription(enabled: boolean) {
 
       setTimedOut(false);
       setCoords(next);
-
-      console.log("USER LOCATION:", next);
     };
 
     const timer = setTimeout(() => {
       if (active && !receivedLocation) {
-        console.log("GPS LOCATION TIMEOUT");
         setTimedOut(true);
       }
     }, 15000);
