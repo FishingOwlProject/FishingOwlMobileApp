@@ -108,3 +108,7 @@ export function getCacheEntry<T>(
 
   return entry
 }
+
+export async function clearCache(): Promise<void> {
+  await AsyncStorage.multiRemove([KEY]);
+}

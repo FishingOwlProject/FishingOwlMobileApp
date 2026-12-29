@@ -1,6 +1,6 @@
-import { useState } from "react";
-import { router } from "expo-router";
 import BackButton from "@/app/components/ui/BackButton";
+import { router } from "expo-router";
+import { useState } from "react";
 
 import {
   ActivityIndicator,
@@ -23,14 +23,15 @@ import FeedbackModal, {
 import LanguageSetting from "@/app/components/Settings/LanguageSetting";
 import ThemeSetting from "@/app/components/Settings/ThemeSetting";
 
-import { AppColors } from "@/app/constants/theme";
 import type { LanguageCode } from "@/app/constants/language";
+import { AppColors } from "@/app/constants/theme";
 
-import { useTheme } from "@/app/hooks/useTheme/useTheme";
 import { useLanguage } from "@/app/hooks/useLanguage/useLanguage";
+import { useTheme } from "@/app/hooks/useTheme/useTheme";
 
 import { getTranslation } from "@/app/utils/translation/getTranslation";
 
+import ClearCacheButton from "@/app/components/Settings/ClearCacheButton";
 import {
   exportJournalBackup,
   importJournalBackup,
@@ -57,11 +58,11 @@ export default function Settings() {
   return (
     <Container>
       <View style={styles.backButtonContainer}>
-      <BackButton
-      variant="text"
-      label={getTranslation("common.back", languageCode)}
-      onPress={() => router.replace("/(tabs)")}
-      />
+        <BackButton
+        variant="text"
+        label={getTranslation("common.back", languageCode)}
+        onPress={() => router.replace("/(tabs)")}
+        />
       </View>
       <ScrollView
         style={styles.scroll}
@@ -84,6 +85,7 @@ export default function Settings() {
           colors={colors}
           languageCode={languageCode}
         />
+        <ClearCacheButton />
       </ScrollView>
     </Container>
   );

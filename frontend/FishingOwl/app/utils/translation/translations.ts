@@ -197,6 +197,11 @@ export const translations = {
     'settings.title': 'Ustawienia',
     'settings.language': 'Język',
     'settings.chooseLanguage': 'Wybierz język',
+    'settings.clearCache': 'Wyczyść pamięć podręczną',
+
+    "cacheCleared": "Pamięć podręczna została wyczyszczona",
+    "cacheClearedDescription": "Dane zapisane lokalnie zostały usunięte.",
+    "dismissCacheNotification": "Zamknij powiadomienie",
 
     'records.photoTooLarge': 'Zdjęcie jest za duże',
     'records.photoError': 'Nie udało się dodać zdjęcia',
@@ -555,6 +560,11 @@ export const translations = {
     'settings.title': 'Settings',
     'settings.language': 'Language',
     'settings.chooseLanguage': 'Choose language',
+    'settings.clearCache': 'Clear cache',
+    
+    "cacheCleared": "Cache cleared successfully",
+    "cacheClearedDescription": "Your locally stored data has been removed.",
+    "dismissCacheNotification": "Dismiss cache notification",
 
     'records.photoTooLarge': 'The photo is too large',
     'records.photoError': 'Failed to add photo',
