@@ -1,4 +1,4 @@
-export type EducationMaterialType = "video" | "pdf" | "course" | "quiz" | "guide";
+export type EducationMaterialType = "video" | "pdf" | "quiz";
 export type EducationLevel = "beginner" | "advanced";
 
 export type EducationQuiz = {
@@ -28,6 +28,5 @@ export type EducationMaterial = {
   file_name: string | null;
   duration_minutes: number | null;
   levels: EducationLevel[];
-  is_favorite: boolean;
   quiz?: EducationQuiz | null;
 };
