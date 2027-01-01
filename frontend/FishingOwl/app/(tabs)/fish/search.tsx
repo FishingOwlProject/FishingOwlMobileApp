@@ -1,5 +1,4 @@
-
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   FlatList,
   Modal,
@@ -19,6 +18,7 @@ import Container from "@/app/components/ui/Container";
 import { AppColors } from "@/app/constants/theme";
 import { useLanguage } from "@/app/hooks/useLanguage/useLanguage";
 import { useTheme } from "@/app/hooks/useTheme/useTheme";
+import { onCacheCleared } from "@/app/services/storage";
 import { getTranslation } from "@/app/utils/translation/getTranslation";
 
 import FishSearchInput from "@components/FishSearch/FishSearchInput";
@@ -51,6 +51,20 @@ export default function FishSearch() {
   const hasLoaded = useRef(false);
   const networkState = useNetworkState();
 
+  // forget everything on screen when the cache is cleared
+  useEffect(
+    () =>
+      onCacheCleared(() => {
+        hasLoaded.current = false;
+        setFish([]);
+        setLoading(true);
+        setLastFishQuery("");
+        setActiveFilter("all");
+        setSelectedFamily(null);
+      }),
+    []
+  );
+
   useFocusEffect(
     useCallback(() => {
       let isActive = true;
@@ -67,8 +81,10 @@ export default function FishSearch() {
 
           setFish(fish);
           previousLanguage.current = language;
-          hasLoaded.current = true;
+          // an empty result is retried next time
+          hasLoaded.current = fish.length > 0;
         } catch (error) {
+          console.error("Loading fish failed:", error);
           if (isActive) {
             setFish([]);
           }
@@ -234,7 +250,7 @@ export default function FishSearch() {
               onPress={(event) => event.stopPropagation()}
             >
               <Text style={styles.modalTitle}>
-                 {getTranslation("fishSearch.chooseFamily", language)}
+                {getTranslation("fishSearch.chooseFamily", language)}
               </Text>
 
               <FlatList

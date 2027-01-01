@@ -13,6 +13,7 @@ import { useTranslation } from "@/app/hooks/useTranslation/useTranslation"
 import { clearCache } from "@/app/services/storage"
 import { useFocusEffect } from "expo-router"
 import CacheClearedBanner from "./ClearCacheBanner"
+import AsyncStorage from "@react-native-async-storage/async-storage"
 
 export default function ClearCacheButton() {
   const { t } = useTranslation()
@@ -29,6 +30,7 @@ export default function ClearCacheButton() {
     try {
       setClearing(true)
       await clearCache()
+      console.log(await AsyncStorage.getAllKeys())
       setShowNotification(true)
     } catch (error) {
     } finally {

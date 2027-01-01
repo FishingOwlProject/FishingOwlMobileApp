@@ -1,12 +1,15 @@
 import { FishGetResponse } from "@/app/api/fish";
 import { LanguageCode } from "@/app/constants/language";
+import {
+  createCache,
+  getCache,
+  getCacheEntry,
+  getCacheVersion,
+  isCacheValid,
+  saveCache,
+} from "@/app/services/storage";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { fetchApi } from "../fetchApi";
-
-export type FishLocalStorage = {
-  fish: Partial<Record<LanguageCode, FishGetResponse[]>>;
-  lastSaveTime: number;
-};
 
 export type FetchFishReturn = {
   fish: FishGetResponse[];
@@ -17,69 +20,27 @@ export const fetchFish = async (
   isConnected: boolean | undefined,
   name?: string
 ): Promise<FetchFishReturn> => {
+  const version = getCacheVersion();
 
   const storedLanguage = await AsyncStorage.getItem("language");
   const language = (storedLanguage || "pl") as LanguageCode;
 
-
-  const raw = await AsyncStorage.getItem("fish");
-
-  let stored: FishLocalStorage = {
-    fish: {},
-    lastSaveTime: 0,
-  };
-
-  if (raw) {
-    try {
-      const parsed = JSON.parse(raw);
-
-      stored = {
-        fish: parsed?.fish ?? {},
-        lastSaveTime:
-          typeof parsed?.lastSaveTime === "number"
-            ? parsed.lastSaveTime
-            : 0,
-      };
-    } catch {
-    }
-  }
-
-  const minute = 60 * 1000;
-  const staleTimeInMinutes = 5 * minute;
-
-  const isDataStale =
-    Date.now() - stored.lastSaveTime > staleTimeInMinutes;
-
   const normalizedName = name?.trim().toLowerCase() ?? "";
   const nameIncluded = normalizedName.length > 0;
 
+  const entry = getCacheEntry(await getCache<FishGetResponse>(), "fish", language);
+  const localDataExists = Array.isArray(entry?.value);
+  const localFish = entry?.value ?? [];
+  const isDataStale = !isCacheValid(entry);
 
-  const cachedFish = stored.fish?.[language];
-  const localDataExists = Array.isArray(cachedFish);
+  const filterFish = (fish: FishGetResponse[]) =>
+    nameIncluded
+      ? fish.filter(item => (item.name ?? "").toLowerCase().includes(normalizedName))
+      : fish;
 
-  const localFish = localDataExists ? cachedFish : [];
-  const filterFish = (fish: FishGetResponse[]) => {
-    if (!nameIncluded) return fish;
-
-    return fish.filter(item =>
-      (item.name ?? "").toLowerCase().includes(normalizedName)
-    );
-  };
-
-  if (localDataExists && !isDataStale) {
-    return {
-      fish: filterFish(localFish),
-      isDataStale,
-    };
+  if ((localDataExists && !isDataStale) || isConnected === false) {
+    return { fish: filterFish(localFish), isDataStale };
   }
-
-  if (isConnected === false) {
-    return {
-      fish: filterFish(localFish),
-      isDataStale,
-    };
-  }
-
 
   const queryParams = `language=${encodeURIComponent(language)}&publicationStatus=published`;
 
@@ -89,7 +50,6 @@ export const fetchFish = async (
 
   try {
     const response: unknown = await fetchApi(endpoint);
-
 
     let fish: FishGetResponse[];
 
@@ -106,32 +66,15 @@ export const fetchFish = async (
       throw new Error("API returned an invalid fish response.");
     }
 
-    if (!nameIncluded) {
-      stored.fish = {
-        ...stored.fish,
-        [language]: fish,
-      };
-
-      stored.lastSaveTime = Date.now();
-
-      await AsyncStorage.setItem(
-        "fish",
-        JSON.stringify(stored)
-      );
+    if (!nameIncluded && version === getCacheVersion()) {
+      const latest = await getCache<FishGetResponse>();
+      await saveCache(createCache(latest, "fish", fish, language));
     }
 
-    return {
-      fish,
-      isDataStale: false,
-    };
+    return { fish, isDataStale: false };
   } catch (error) {
-
     if (localDataExists) {
-
-      return {
-        fish: filterFish(localFish),
-        isDataStale: true,
-      };
+      return { fish: filterFish(localFish), isDataStale: true };
     }
 
     throw error;
