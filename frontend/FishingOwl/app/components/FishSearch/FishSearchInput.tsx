@@ -43,11 +43,6 @@ export default function FishSearchInput({
             setLastFishQuery(fishQuery);
           })
           .catch((error) => {
-            console.error(
-              "[FishSearchInput] Błąd wyszukiwania:",
-              error
-            );
-
             setFish([]);
           });
       }, 500),

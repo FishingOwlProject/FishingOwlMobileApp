@@ -57,7 +57,6 @@ export default function JournalIndex() {
       const result = await getLocalJournals(query, mode)
       setJournals(result)
     } catch (error) {
-      console.error("Błąd pobierania lokalnego Dziennika:", error)
       setJournals([])
     } finally {
       setLoading(false)

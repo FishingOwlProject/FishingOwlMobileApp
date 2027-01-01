@@ -41,7 +41,6 @@ export const fetchFish = async (
             : 0,
       };
     } catch {
-      console.warn("[Fish] Nie udało się odczytać lokalnego cache.");
     }
   }
 
@@ -126,10 +125,8 @@ export const fetchFish = async (
       isDataStale: false,
     };
   } catch (error) {
-    console.error("[Fish] API request failed:", error);
 
     if (localDataExists) {
-      console.warn("[Fish] Using stale local cache.");
 
       return {
         fish: filterFish(localFish),

@@ -56,10 +56,6 @@ export default function BaseDropdownMenu({
       setLanguage(code);
       setIsExpanded(false);
     } catch (error) {
-      console.error(
-        "Failed to save language:",
-        error
-      );
     }
   };
 

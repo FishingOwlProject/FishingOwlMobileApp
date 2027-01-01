@@ -275,10 +275,6 @@ export async function loadFavoritesWithDetails(
             )
           )
           .catch(error => {
-            console.warn(
-              "[Favorites] Nie udało się uzupełnić danych ryb:",
-              error
-            );
 
             return [];
           })

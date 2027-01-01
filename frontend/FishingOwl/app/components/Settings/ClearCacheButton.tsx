@@ -31,7 +31,6 @@ export default function ClearCacheButton() {
       await clearCache()
       setShowNotification(true)
     } catch (error) {
-      console.error("[ClearCacheButton] Failed to clear cache:", error)
     } finally {
       setClearing(false)
     }

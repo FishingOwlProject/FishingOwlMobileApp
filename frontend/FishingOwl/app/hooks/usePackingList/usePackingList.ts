@@ -37,7 +37,6 @@ export function usePackingList(id: string) {
       setList(currentList ?? null);
       setPreviousItems(getUniqueItemNames(lists));
     } catch (error) {
-      console.error("Błąd pobierania listy:", error);
       setList(null);
     } finally {
       setLoading(false);
@@ -67,7 +66,6 @@ export function usePackingList(id: string) {
 
       return true;
     } catch (error) {
-      console.error("Błąd zapisywania listy:", error);
       return false;
     }
   };

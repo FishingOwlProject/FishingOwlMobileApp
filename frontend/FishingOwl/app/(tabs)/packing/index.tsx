@@ -62,7 +62,6 @@ export default function PackingListsScreen() {
 
       setLists(storedLists ? JSON.parse(storedLists) : []);
     } catch (error) {
-      console.error("Błąd podczas pobierania list:", error);
     } finally {
       setLoading(false);
     }
@@ -82,7 +81,6 @@ export default function PackingListsScreen() {
       );
       setLists(updatedLists);
     } catch (error) {
-      console.error("Błąd podczas zapisywania list:", error);
 
       Alert.alert(
         getTranslation("packing.error", languageCode),
@@ -126,8 +124,6 @@ export default function PackingListsScreen() {
         params: { id: newList.id },
       });
     } catch (error) {
-      console.error("Błąd podczas tworzenia listy:", error);
-
       Alert.alert(
         getTranslation("packing.error", languageCode),
         getTranslation("packing.createError", languageCode)

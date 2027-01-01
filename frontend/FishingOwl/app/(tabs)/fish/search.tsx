@@ -69,8 +69,6 @@ export default function FishSearch() {
           previousLanguage.current = language;
           hasLoaded.current = true;
         } catch (error) {
-          console.error("[FishSearch] Błąd pobierania ryb:", error);
-
           if (isActive) {
             setFish([]);
           }

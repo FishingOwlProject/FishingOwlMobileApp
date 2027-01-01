@@ -46,8 +46,6 @@ export default function JournalSpotSearch({ value, onChange }: Props) {
           setSpots(result)
         }
       } catch (error) {
-        console.error("Błąd pobierania lokalnych łowisk:", error)
-
         if (isActive) {
           setSpots([])
         }

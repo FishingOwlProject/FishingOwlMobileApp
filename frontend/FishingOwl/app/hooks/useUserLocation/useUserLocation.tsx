@@ -56,7 +56,6 @@ function useLocationPermission() {
 
       setCanAskAgain(permission.canAskAgain);
     } catch (error) {
-      console.error("Permission check failed:", error);
     }
   }, []);
 
@@ -85,7 +84,6 @@ function useLocationPermission() {
 
       setCanAskAgain(permission.canAskAgain);
     } catch (error) {
-      console.error("Permission request failed:", error);
       await check();
     }
   }, [check]);
@@ -144,7 +142,6 @@ function useLocationSubscription(enabled: boolean) {
     getCurrentLocation()
       .then(handleLocation)
       .catch((error) => {
-        console.error("Current location error:", error);
       });
 
     // Continue receiving GPS updates.
@@ -157,7 +154,6 @@ function useLocationSubscription(enabled: boolean) {
         }
       })
       .catch((error) => {
-        console.error("Location subscription error:", error);
       });
 
     return () => {

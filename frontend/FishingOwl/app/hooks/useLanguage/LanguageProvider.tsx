@@ -17,9 +17,6 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
           setLanguageState(lang)
           AsyncStorage
             .setItem('language',lang)
-            .then(
-              () => console.log(`No local language found. Setting langauge as ${lang}`)
-            )
         }
     });
   }, []);

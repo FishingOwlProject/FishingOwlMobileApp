@@ -112,7 +112,6 @@ export const fetchJournals = async (
     const localJournals = await getLocalJournals()
     return filterJournals([...apiJournals, ...localJournals], params)
   } catch (error) {
-    console.error("Failed to fetch fishing journals", error)
     return filterJournals(await getLocalJournals(), params)
   }
 }
@@ -127,7 +126,6 @@ export const fetchJournal = async (id: number): Promise<FishingJournal | null> =
     const response = await fetch(`${getBaseApiUrl()}/journals/${mappings[id] ?? id}?language=${language}`)
     return response.ok ? await response.json() as FishingJournal : null
   } catch (error) {
-    console.error("Failed to fetch fishing journal", error)
     return null
   }
 }
@@ -161,7 +159,6 @@ export const createJournal = async (input: FishingJournalInput): Promise<Fishing
     if (!response.ok) throw new Error("Could not create journal")
     return await response.json() as FishingJournal
   } catch (error) {
-    console.error("Failed to create fishing journal", error)
     const localJournal = toLocalJournal(journalForApi)
     await saveLocalJournals([localJournal, ...(await getLocalJournals())])
     return localJournal
@@ -192,7 +189,6 @@ export const updateJournal = async (
     })
     return response.ok ? await response.json() as FishingJournal : null
   } catch (error) {
-    console.error("Failed to update fishing journal", error)
     return null
   }
 }
@@ -210,7 +206,6 @@ export const deleteJournal = async (id: number): Promise<boolean> => {
     const response = await fetch(`${getBaseApiUrl()}/journals/${mappings[id] ?? id}`, { method: "DELETE" })
     return response.ok
   } catch (error) {
-    console.error("Failed to delete fishing journal", error)
     return false
   }
 }

@@ -58,7 +58,6 @@ export default function EditJournal() {
 
         setJournal(data)
       } catch (error) {
-        console.error("Błąd pobierania lokalnego wpisu:", error)
         setJournal(null)
       } finally {
         setLoading(false)

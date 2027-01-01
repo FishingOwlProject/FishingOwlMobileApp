@@ -76,7 +76,6 @@ export function useFetchQuery<T>({
           if (cacheValid && cachedEntry && !shouldForceFetch) {
             if (isActive) {
               setData(cachedEntry.value);
-              console.info("[useFetchQuery] Fetched from cache");
             }
 
             return;
@@ -98,11 +97,9 @@ export function useFetchQuery<T>({
 
           await saveCache(newCache);
 
-          console.info("[useFetchQuery] Cache successfully updated");
 
         } catch (err) {
           if (isActive) {
-            console.error("[useFetchQuery] Data loading failed:", err);
             setError(err as Error);
           }
         } finally {

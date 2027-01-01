@@ -39,7 +39,6 @@ export default function Search<T>({
           setItems(result);
           setLastQuery(normalizedQuery);
         } catch (error) {
-          console.error("[Search] Search error:", error);
           setItems([]);
         }
       }, 500),

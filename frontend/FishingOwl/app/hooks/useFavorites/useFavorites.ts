@@ -54,10 +54,6 @@ export function useFavorites() {
             setError(false);
           }
         } catch (error) {
-          console.error(
-            "[Favorites] Błąd odczytu lokalnych danych:",
-            error
-          );
 
           if (active) {
             setReady(false);
@@ -130,7 +126,6 @@ export function useFavorites() {
 
       setFavorites(updated);
     } catch (error) {
-      console.error("[Favorites] Błąd zapisu:", error);
 
       Alert.alert(
         languageCode === "pl" ? "Błąd zapisu" : "Save error",

@@ -60,7 +60,6 @@ export default function JournalEntry() {
       const data = await getLocalJournalById(journalId)
       setJournal(data)
     } catch (error) {
-      console.error("Błąd pobierania lokalnej wyprawy:", error)
       setJournal(null)
     } finally {
       setLoading(false)
@@ -88,7 +87,6 @@ export default function JournalEntry() {
       setDeleteModalVisible(false)
       goToJournalList()
     } catch (error) {
-      console.error("Błąd usuwania lokalnej wyprawy:", error)
     }
   }
 

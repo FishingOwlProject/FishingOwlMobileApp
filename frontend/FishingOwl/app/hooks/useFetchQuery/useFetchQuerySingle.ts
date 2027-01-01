@@ -82,7 +82,6 @@ export function useFetchQuerySingle<T>({
           ) {
             if (isActive) {
               setData(cachedValue);
-              console.info("[useFetchQuerySingle] Fetched from cache");
             }
 
             return;
@@ -97,11 +96,6 @@ export function useFetchQuerySingle<T>({
 
           if (!isActive) return;
 
-          console.info(
-            "[useFetchQuerySingle] API request successful:",
-            apiData
-          );
-
           setData(apiData);
 
           const newCache = createCache<T>(
@@ -113,16 +107,8 @@ export function useFetchQuerySingle<T>({
 
           await saveCache(newCache);
 
-          console.info(
-            "[useFetchQuerySingle] Cache successfully updated"
-          );
-
         } catch (err) {
           if (isActive) {
-            console.error(
-              "[useFetchQuerySingle] Data loading failed:",
-              err
-            );
 
             setError(err as Error);
           }

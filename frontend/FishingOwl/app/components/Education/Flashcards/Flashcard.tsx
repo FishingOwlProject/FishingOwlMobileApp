@@ -45,9 +45,7 @@ export default function Flashcard({
   const [imageError, setImageError] = useState(false);
   const [attempt, setAttempt] = useState(0);
 
-  const imageUrl = card.image.startsWith("http")
-    ? card.image
-    : getBaseURL() + card.image;
+  const imageUrl = getBaseURL() + card.image;
 
   const retryImage = () => {
     setImageError(false);
