@@ -16,7 +16,7 @@ export const useFetchFishingTechniques = () => {
     loading,
     refetch,
   } = useFetchQuery<FishingTechniqueApiResponse>({
-    endpoint: "fishingTechniques/?publicationStatus=published",
+    endpoint: "fishingTechniques?publicationStatus=published",
     localStorageId: "fishingTechniqueSummary",
     language,
   });
